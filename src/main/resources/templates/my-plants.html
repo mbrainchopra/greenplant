@@ -6,93 +6,659 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Plants - Green Planet</title>
+    <title>My Plants | Green Planet</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
     <style>
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background: #f5faf5;
-            font-family: Arial, sans-serif;
+            background: #f7faf8;
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
         }
 
         .navbar {
-            background: #14532d;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 14px 0;
+            background: rgba(8, 44, 26, 0.97);
+            backdrop-filter: blur(15px);
+            transition: 0.3s ease;
         }
 
-        .navbar-brand,
-        .nav-link {
+        .navbar.scrolled {
+            padding: 9px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
             color: white !important;
+            font-size: 21px;
+            font-weight: 800;
         }
 
-        .page-header {
-            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
-            padding: 60px 0;
+        .logo-box {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            background: #22c55e;
+            border-radius: 11px;
         }
 
-        .page-header h1 {
-            color: #14532d;
+        .nav-link {
+            color: #d1fae5 !important;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 14px !important;
+            border-radius: 9px;
+            transition: 0.25s ease;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link.active {
+            color: white !important;
+            background: rgba(34, 197, 94, 0.18);
+        }
+
+        .nav-action {
+            margin-left: 8px;
+            padding: 9px 18px !important;
+            background: white;
+            color: #14532d !important;
+            border-radius: 22px;
             font-weight: 700;
         }
 
+        .nav-action:hover {
+            background: #dcfce7;
+            color: #14532d !important;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        .page-header {
+            position: relative;
+            margin-top: 66px;
+            padding: 60px 0;
+            overflow: hidden;
+            background:
+                    radial-gradient(circle at 12% 40%, rgba(134, 239, 172, 0.4), transparent 28%),
+                    radial-gradient(circle at 88% 60%, rgba(187, 247, 208, 0.4), transparent 28%),
+                    linear-gradient(135deg, #ecfdf5, #f0fdf4, #ffffff);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 0.7s ease;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .page-header h1 {
+            margin-top: 13px;
+            color: #14532d;
+            font-size: clamp(32px, 4vw, 44px);
+            font-weight: 800;
+        }
+
+        .page-header h1 span {
+            color: #16a34a;
+        }
+
+        .page-header p {
+            max-width: 650px;
+            margin: 10px auto 0;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 32px;
+            opacity: 0.3;
+            animation: leafFloat 5s ease-in-out infinite;
+        }
+
+        .leaf-one {
+            left: 9%;
+            top: 25%;
+        }
+
+        .leaf-two {
+            right: 10%;
+            top: 30%;
+            animation-delay: 1s;
+        }
+
+        .leaf-three {
+            left: 18%;
+            bottom: 10%;
+            animation-delay: 2s;
+        }
+
+        .plants-section {
+            padding: 50px 0 75px;
+        }
+
+        .section-label {
+            color: #16a34a;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        .section-title {
+            margin-top: 5px;
+            color: #14532d;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .section-text {
+            margin-top: 6px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .alert {
+            border: none;
+            border-radius: 12px;
+            font-size: 12px;
+            animation: fadeUp 0.5s ease;
+        }
+
+        .plant-card-wrapper {
+            animation: cardEntrance 0.55s ease both;
+        }
+
         .plant-card {
-            background: white;
-            border-radius: 18px;
-            padding: 25px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
             height: 100%;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e5ece7;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.045);
+            transition: 0.3s ease;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-6px);
+            border-color: #bbf7d0;
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.09);
         }
 
         .plant-image {
-            height: 220px;
+            position: relative;
             width: 100%;
-            background: #dcfce7;
-            border-radius: 15px;
+            height: 175px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            background: linear-gradient(145deg, #ecfdf5, #f0fdf4);
         }
 
         .plant-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            padding: 8px;
+            transition: transform 0.5s ease;
+        }
+
+        .plant-card:hover .plant-image img {
+            transform: scale(1.04);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    to top,
+                    rgba(0, 0, 0, 0.08),
+                    transparent 55%
+            );
+            pointer-events: none;
         }
 
         .fallback-image {
-            font-size: 90px;
+            font-size: 70px;
+            animation: plantFloat 4s ease-in-out infinite;
+        }
+
+        .status-top {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 9px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #166534;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+            backdrop-filter: blur(6px);
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .plant-name {
+            margin: 0;
+            color: #14532d;
+            font-size: 17px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .scientific-name {
+            margin: 4px 0 0;
+            color: #94a3b8;
+            font-size: 10px;
+            font-style: italic;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .info-list {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #edf2ef;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 9px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #94a3b8;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .info-label i {
+            color: #16a34a;
+            font-size: 11px;
+        }
+
+        .info-value {
+            color: #475569;
+            font-size: 9px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 20px;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 7px;
+            margin-top: 15px;
+            padding-top: 13px;
+            border-top: 1px solid #edf2ef;
         }
 
         .btn-green {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 8px 8px;
             background: #15803d;
             color: white;
             border: none;
-            border-radius: 25px;
-            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            transition: 0.25s ease;
         }
 
         .btn-green:hover {
             background: #166534;
             color: white;
+            transform: translateY(-2px);
         }
 
-        .status {
-            background: #dcfce7;
-            color: #166534;
-            padding: 6px 14px;
+        .btn-outline-green {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 8px 8px;
+            background: white;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
             border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        .btn-outline-green:hover {
+            background: #ecfdf5;
+            color: #166534;
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            padding: 65px 20px;
+            background: white;
+            border: 1px solid #e5ece7;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
+            animation: fadeUp 0.7s ease;
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dcfce7;
+            border-radius: 20px;
+            font-size: 35px;
+            animation: plantFloat 4s ease-in-out infinite;
+        }
+
+        .empty-state h3 {
+            margin-top: 20px;
+            color: #14532d;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .empty-state p {
+            margin-top: 7px;
+            color: #64748b;
             font-size: 13px;
-            font-weight: bold;
         }
 
         footer {
-            background: #14532d;
+            padding: 55px 0 22px;
+            background: #082c1a;
             color: white;
-            padding: 25px;
-            margin-top: 60px;
+        }
+
+        .footer-brand {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .footer-text {
+            max-width: 330px;
+            margin-top: 12px;
+            color: #bbf7d0;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-title {
+            margin-bottom: 16px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 9px;
+        }
+
+        .footer-links a {
+            color: #bbf7d0;
+            font-size: 12px;
+            transition: 0.25s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 4px;
+        }
+
+        .social {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border-radius: 10px;
+            transition: 0.25s;
+        }
+
+        .social:hover {
+            background: #22c55e;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #86efac;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes cardEntrance {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes leafFloat {
+
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(8deg);
+            }
+
+        }
+
+        @keyframes plantFloat {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+        }
+
+        @media (max-width: 991px) {
+
+            .navbar-collapse {
+                margin-top: 12px;
+                padding: 15px;
+                background: #0b3d24;
+                border-radius: 13px;
+            }
+
+            .nav-action {
+                display: inline-block;
+                margin-left: 0;
+                margin-top: 5px;
+            }
+
+            .plant-image {
+                height: 165px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .navbar-brand {
+                font-size: 18px;
+            }
+
+            .logo-box {
+                width: 34px;
+                height: 34px;
+            }
+
+            .page-header {
+                padding: 50px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .plants-section {
+                padding: 40px 0 60px;
+            }
+
+            .section-title {
+                font-size: 25px;
+            }
+
+            .plant-image {
+                height: 155px;
+            }
+
+        }
+
+        @media (max-width: 420px) {
+
+            .plant-name {
+                font-size: 15px;
+            }
+
+            .plant-image {
+                height: 140px;
+            }
+
+            .card-body {
+                padding: 12px;
+            }
+
+            .btn-green,
+            .btn-outline-green {
+                font-size: 8px;
+                padding: 7px 5px;
+            }
+
         }
 
     </style>
@@ -101,31 +667,92 @@
 
 <body>
 
+
 <nav class="navbar navbar-expand-lg">
 
     <div class="container">
 
-        <a class="navbar-brand fw-bold fs-4"
-           href="/">
-            🌿 Green Planet
+        <a class="navbar-brand" href="/">
+
+            <span class="logo-box">
+                🌿
+            </span>
+
+            Green Planet
+
         </a>
 
-        <div>
 
-            <a class="nav-link d-inline-block me-4"
-               href="/user/dashboard">
-                Dashboard
-            </a>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
 
-            <a class="nav-link d-inline-block me-4"
-               href="/plants">
-                Explore Plants
-            </a>
+            <span class="navbar-toggler-icon"></span>
 
-            <a class="btn btn-light rounded-pill px-4"
-               href="/logout">
-                Logout
-            </a>
+        </button>
+
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="/">
+
+                        <i class="bi bi-house me-1"></i>
+
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="/plants">
+
+                        <i class="bi bi-flower1 me-1"></i>
+
+                        Explore Plants
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link active"
+                       href="/user/dashboard">
+
+                        <i class="bi bi-grid me-1"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link nav-action"
+                       href="/logout">
+
+                        Logout
+
+                        <i class="bi bi-box-arrow-right ms-1"></i>
+
+                    </a>
+
+                </li>
+
+
+            </ul>
 
         </div>
 
@@ -133,22 +760,48 @@
 
 </nav>
 
+
 <section class="page-header">
 
-    <div class="container">
+    <div class="floating-leaf leaf-one">
+        🍃
+    </div>
+
+    <div class="floating-leaf leaf-two">
+        🌿
+    </div>
+
+    <div class="floating-leaf leaf-three">
+        🍀
+    </div>
+
+
+    <div class="container text-center header-content">
+
+        <div class="header-badge">
+
+            <i class="bi bi-heart-fill"></i>
+
+            MY GREEN JOURNEY
+
+        </div>
+
 
         <h1>
-            My Adopted Plants 🌱
+
+            My Adopted <span>Plants</span> 🌱
+
         </h1>
 
-        <p class="lead text-muted">
+
+        <p>
 
             Welcome,
-            <span th:text="${user.name}">
+            <strong th:text="${user.name}">
                 User
-            </span>.
+            </strong>.
 
-            Track the plants you have adopted.
+            Track and care for the plants you have adopted.
 
         </p>
 
@@ -156,154 +809,495 @@
 
 </section>
 
-<section class="py-5">
+
+<section class="plants-section">
 
     <div class="container">
 
+
         <div th:if="${success}"
-             class="alert alert-success"
-             th:text="${success}">
+             class="alert alert-success">
+
+            <i class="bi bi-check-circle-fill me-2"></i>
+
+            <span th:text="${success}">
+                Success
+            </span>
+
         </div>
+
 
         <div th:if="${error}"
-             class="alert alert-danger"
-             th:text="${error}">
+             class="alert alert-danger">
+
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+            <span th:text="${error}">
+                Error
+            </span>
+
         </div>
 
-        <div class="row g-4">
 
-            <div class="col-md-6 col-lg-4"
-                 th:each="adoption : ${adoptions}">
+        <div th:unless="${#lists.isEmpty(adoptions)}">
 
-                <div class="plant-card">
+            <div class="mb-4">
 
-                    <!-- Plant Image -->
+                <div class="section-label">
+                    Your Collection
+                </div>
 
-                    <div class="plant-image">
+                <h2 class="section-title">
+                    Plants You Care For
+                </h2>
 
-                        <img th:if="${adoption.plant.image != null and !adoption.plant.image.isEmpty()}"
-                             th:src="@{'/uploads/' + ${adoption.plant.image}}"
-                             th:alt="${adoption.plant.name}">
+                <p class="section-text">
+                    Monitor your adopted plants and follow their growth journey.
+                </p>
 
-                        <div class="fallback-image"
-                             th:if="${adoption.plant.image == null or adoption.plant.image.isEmpty()}">
-                            🌳
+            </div>
+
+
+            <div class="row g-3">
+
+
+                <div class="col-6 col-md-4 col-lg-3 plant-card-wrapper"
+                     th:each="adoption : ${adoptions}">
+
+
+                    <div class="plant-card">
+
+
+                        <div class="plant-image">
+
+
+                            <img th:if="${adoption.plant.image != null and !adoption.plant.image.isEmpty()}"
+                                 th:src="@{'/uploads/' + ${adoption.plant.image}}"
+                                 th:alt="${adoption.plant.name}">
+
+
+                            <div class="fallback-image"
+                                 th:if="${adoption.plant.image == null or adoption.plant.image.isEmpty()}">
+
+                                🌳
+
+                            </div>
+
+
+                            <div class="image-overlay"></div>
+
+
+                            <div class="status-top">
+
+                                <i class="bi bi-check-circle-fill me-1"></i>
+
+                                Adopted
+
+                            </div>
+
+
                         </div>
 
+
+                        <div class="card-body">
+
+
+                            <h3 class="plant-name"
+                                th:text="${adoption.plant.name}">
+
+                                Neem
+
+                            </h3>
+
+
+                            <p class="scientific-name"
+                               th:text="${adoption.plant.scientificName}">
+
+                                Azadirachta indica
+
+                            </p>
+
+
+                            <div class="info-list">
+
+
+                                <div class="info-row">
+
+                                    <div class="info-label">
+
+                                        <i class="bi bi-geo-alt-fill"></i>
+
+                                        Location
+
+                                    </div>
+
+
+                                    <div class="info-value"
+                                         th:text="${adoption.plant.location}">
+
+                                        Chennai
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="info-row">
+
+                                    <div class="info-label">
+
+                                        <i class="bi bi-calendar-check"></i>
+
+                                        Adopted
+
+                                    </div>
+
+
+                                    <div class="info-value"
+                                         th:text="${adoption.adoptionDate}">
+
+                                        2026-08-30
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="info-row">
+
+                                    <div class="info-label">
+
+                                        <i class="bi bi-rulers"></i>
+
+                                        Height
+
+                                    </div>
+
+
+                                    <div class="info-value">
+
+                                        <span th:text="${adoption.plant.height}">
+                                            120
+                                        </span>
+
+                                        cm
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="info-row">
+
+                                    <div class="info-label">
+
+                                        <i class="bi bi-activity"></i>
+
+                                        Status
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span class="status">
+
+                                            <i class="bi bi-check-circle-fill"></i>
+
+                                            <span th:text="${adoption.status}">
+                                                ACTIVE
+                                            </span>
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="card-actions">
+
+
+                                <a th:href="@{/user/growth/{id}(id=${adoption.id})}"
+                                   class="btn-green">
+
+                                    <i class="bi bi-graph-up-arrow"></i>
+
+                                    Growth
+
+                                </a>
+
+
+                                <a th:href="@{/user/certificate/{id}(id=${adoption.id})}"
+                                   class="btn-outline-green">
+
+                                    <i class="bi bi-award"></i>
+
+                                    Certificate
+
+                                </a>
+
+
+                            </div>
+
+
+                        </div>
+
+
                     </div>
 
-                    <h3 class="mt-4 text-success"
-                        th:text="${adoption.plant.name}">
-                        Neem
-                    </h3>
-
-                    <p class="text-muted"
-                       th:text="${adoption.plant.scientificName}">
-                        Azadirachta indica
-                    </p>
-
-                    <hr>
-
-                    <p>
-
-                        <strong>📍 Location:</strong>
-
-                        <span th:text="${adoption.plant.location}">
-                            Chennai
-                        </span>
-
-                    </p>
-
-                    <p>
-
-                        <strong>📅 Adopted:</strong>
-
-                        <span th:text="${adoption.adoptionDate}">
-                            2026-08-30
-                        </span>
-
-                    </p>
-
-                    <p>
-
-                        <strong>📏 Height:</strong>
-
-                        <span th:text="${adoption.plant.height}">
-                            120
-                        </span>
-
-                        cm
-
-                    </p>
-
-                    <p>
-
-                        <strong>Status:</strong>
-
-                        <span class="status"
-                              th:text="${adoption.status}">
-                            ACTIVE
-                        </span>
-
-                    </p>
-
-                    <div class="mt-3 d-flex gap-2 flex-wrap">
-
-                        <a th:href="@{/user/growth/{id}(id=${adoption.id})}"
-                           class="btn btn-green">
-
-                            📈 View Growth
-
-                        </a>
-
-                        <a th:href="@{/user/certificate/{id}(id=${adoption.id})}"
-                           class="btn btn-outline-success">
-
-                            📜 Certificate
-
-                        </a>
-
-                    </div>
 
                 </div>
 
+
             </div>
 
         </div>
 
-        <div class="text-center py-5"
+
+        <div class="empty-state text-center"
              th:if="${#lists.isEmpty(adoptions)}">
 
-            <div style="font-size: 70px;">
+
+            <div class="empty-icon">
                 🌱
             </div>
 
-            <h3 class="text-success">
-                You haven't adopted any plants yet.
+
+            <h3>
+                Your Green Journey Starts Here
             </h3>
 
-            <p class="text-muted">
-                Start your green journey today.
+
+            <p>
+                You haven't adopted any plants yet.
+                Choose a plant and start making a difference.
             </p>
 
+
             <a href="/plants"
-               class="btn btn-green">
+               class="btn-green d-inline-flex mt-3"
+               style="flex: initial; padding: 10px 20px;">
+
+                <i class="bi bi-flower1"></i>
+
                 Explore Plants
+
+                <i class="bi bi-arrow-right"></i>
+
             </a>
 
+
         </div>
+
 
     </div>
 
 </section>
 
-<footer class="text-center">
 
-    <p class="mb-0">
-        © 2026 Green Planet | Smart Plant Adoption & Growth Management
-    </p>
+<footer>
+
+
+    <div class="container">
+
+
+        <div class="row g-4">
+
+
+            <div class="col-lg-5">
+
+
+                <div class="footer-brand">
+                    🌿 Green Planet
+                </div>
+
+
+                <p class="footer-text">
+
+                    A smart plant adoption and growth management
+                    platform connecting people with nature.
+
+                </p>
+
+
+                <div class="mt-3">
+
+
+                    <a href="#" class="social">
+
+                        <i class="bi bi-facebook"></i>
+
+                    </a>
+
+
+                    <a href="#" class="social">
+
+                        <i class="bi bi-instagram"></i>
+
+                    </a>
+
+
+                    <a href="#" class="social">
+
+                        <i class="bi bi-twitter-x"></i>
+
+                    </a>
+
+
+                    <a href="#" class="social">
+
+                        <i class="bi bi-linkedin"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+            <div class="col-6 col-lg-2">
+
+
+                <div class="footer-title">
+                    Platform
+                </div>
+
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="/">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/plants">
+                            Explore Plants
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/user/dashboard">
+                            My Plants
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/logout">
+                            Logout
+                        </a>
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <div class="col-6 col-lg-2">
+
+
+                <div class="footer-title">
+                    Features
+                </div>
+
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="/plants">
+                            Plant Adoption
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/user/dashboard">
+                            My Plants
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/plants">
+                            Plant Collection
+                        </a>
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <div class="col-lg-3">
+
+
+                <div class="footer-title">
+                    Grow With Us 🌱
+                </div>
+
+
+                <p class="footer-text">
+
+                    Take care of your plants,
+                    track their growth and contribute
+                    to a greener future.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 Green Planet.
+            All Rights Reserved.
+
+        </div>
+
+
+    </div>
 
 </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+    window.addEventListener(
+        "scroll",
+        function() {
+
+            const navbar =
+                document.querySelector(".navbar");
+
+            if (window.scrollY > 40) {
+
+                navbar.classList.add("scrolled");
+
+            } else {
+
+                navbar.classList.remove("scrolled");
+
+            }
+
+        }
+    );
+
+</script>
+
 
 </body>
 

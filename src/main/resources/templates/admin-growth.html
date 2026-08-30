@@ -6,89 +6,566 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Growth Updates - Green Planet</title>
+    <title>Growth Updates | Green Planet</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
-            background: #f4f7f5;
-            font-family: Arial, sans-serif;
+            background: #f5f7f6;
+            font-family: 'Inter', sans-serif;
+            color: #334155;
         }
 
         .sidebar {
-            min-height: 100vh;
-            background: #14532d;
-            padding: 25px 15px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 235px;
+            height: 100vh;
+            padding: 22px 14px;
+            background: #082c1a;
+            z-index: 1000;
+            overflow-y: auto;
         }
 
-        .logo {
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px 25px;
             color: white;
-            font-size: 23px;
-            font-weight: bold;
-            padding: 15px;
-            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: 800;
         }
 
-        .sidebar a {
-            display: block;
-            color: #d1fae5;
-            text-decoration: none;
-            padding: 13px 15px;
-            border-radius: 10px;
-            margin-bottom: 5px;
-        }
-
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #166534;
-            color: white;
-        }
-
-        .main-content {
-            padding: 30px;
-        }
-
-        .topbar {
-            background: white;
-            border-radius: 15px;
-            padding: 20px 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .table-card {
-            background: white;
-            border-radius: 16px;
-            padding: 25px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .plant-icon {
-            width: 45px;
-            height: 45px;
-            border-radius: 10px;
-            background: #dcfce7;
+        .brand-icon {
+            width: 35px;
+            height: 35px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 25px;
+            background: #22c55e;
+            border-radius: 10px;
+        }
+
+        .menu-label {
+            margin: 12px 10px 8px;
+            color: #6ee7a0;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 4px;
+            padding: 10px 12px;
+            color: #bbf7d0;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+        .sidebar a i {
+            width: 18px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(34,197,94,0.12);
+            transform: translateX(3px);
+        }
+
+        .sidebar a.active {
+            color: white;
+            background: #15803d;
+            box-shadow: 0 5px 15px rgba(21,128,61,0.2);
+        }
+
+        .sidebar .logout {
+            margin-top: 22px;
+            color: #fecaca;
+        }
+
+        .sidebar .logout:hover {
+            background: rgba(239,68,68,0.12);
+            color: #fee2e2;
+        }
+
+        .main {
+            margin-left: 235px;
+            min-height: 100vh;
+            padding: 24px 28px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            animation: fadeDown 0.5s ease;
+        }
+
+        .top-title {
+            color: #14532d;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .top-subtitle {
+            margin-top: 4px;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .admin-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            background: white;
+            border: 1px solid #e5ebe7;
+            border-radius: 20px;
+            color: #475569;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .admin-icon {
+            width: 29px;
+            height: 29px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 50%;
+            font-size: 13px;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            font-size: 10px;
+            animation: fadeUp 0.4s ease;
+        }
+
+        .table-card {
+            padding: 20px;
+            background: white;
+            border: 1px solid #e5ebe7;
+            border-radius: 15px;
+            box-shadow: 0 4px 17px rgba(15,23,42,0.035);
+            animation: fadeUp 0.6s ease;
+        }
+
+        .table-header {
+            margin-bottom: 17px;
+        }
+
+        .table-title {
+            color: #14532d;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .table-subtitle {
+            margin-top: 3px;
+            color: #94a3b8;
+            font-size: 9px;
+        }
+
+        .table-tools {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8faf9;
+            border: 1px solid #edf2ef;
+            border-radius: 11px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 350px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 35px;
+            padding: 0 12px 0 32px;
+            background: white;
+            border: 1px solid #dfe7e2;
+            border-radius: 8px;
+            outline: none;
+            color: #334155;
+            font-size: 10px;
+            transition: 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: #86efac;
+            box-shadow: 0 0 0 3px rgba(134,239,172,0.15);
+        }
+
+        .entries-control {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #64748b;
+            font-size: 9px;
+        }
+
+        .entries-control select {
+            height: 33px;
+            padding: 0 25px 0 8px;
+            border: 1px solid #dfe7e2;
+            border-radius: 8px;
+            background: white;
+            color: #334155;
+            font-size: 9px;
+            outline: none;
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            padding: 11px 9px;
+            background: #f8faf9;
+            border-bottom: 1px solid #e2e8e5;
+            color: #64748b;
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .table thead th:last-child {
+            cursor: default;
+        }
+
+        .table thead th:hover {
+            color: #15803d;
+        }
+
+        .table thead th:last-child:hover {
+            color: #64748b;
+        }
+
+        .sort-icon {
+            margin-left: 3px;
+            color: #cbd5e1;
+            font-size: 8px;
+        }
+
+        .table tbody tr {
+            transition: 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            background: #f8fcf9;
+        }
+
+        .table tbody td {
+            padding: 11px 9px;
+            border-bottom: 1px solid #edf2ef;
+            color: #64748b;
+            font-size: 9px;
+            white-space: nowrap;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-icon {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 50%;
+            font-size: 14px;
+        }
+
+        .user-name {
+            color: #334155;
+            font-weight: 700;
+        }
+
+        .user-email {
+            margin-top: 2px;
+            color: #94a3b8;
+            font-size: 7.5px;
+        }
+
+        .plant-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plant-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #dcfce7;
+            border-radius: 9px;
+            font-size: 19px;
+        }
+
+        .plant-name {
+            color: #334155;
+            font-weight: 700;
+        }
+
+        .height-value {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 9px;
+            background: #f0fdf4;
+            border-radius: 7px;
+            color: #15803d;
+            font-weight: 800;
+        }
+
+        .height-value i {
+            font-size: 9px;
+        }
+
+        .date {
+            color: #475569;
         }
 
         .btn-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
             background: #15803d;
             color: white;
             border: none;
-            border-radius: 8px;
-            padding: 9px 18px;
+            border-radius: 7px;
+            font-size: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
         }
 
         .btn-green:hover {
             background: #166534;
             color: white;
+            transform: translateY(-1px);
+        }
+
+        .empty-row {
+            padding: 50px !important;
+            text-align: center;
+            color: #94a3b8 !important;
+        }
+
+        .empty-icon {
+            margin-bottom: 8px;
+            color: #86efac;
+            font-size: 30px;
+        }
+
+        .pagination-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2ef;
+        }
+
+        .table-info {
+            color: #94a3b8;
+            font-size: 9px;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 4px;
+            margin: 0;
+        }
+
+        .pagination button {
+            min-width: 29px;
+            height: 29px;
+            padding: 0 8px;
+            background: white;
+            border: 1px solid #dfe7e2;
+            border-radius: 7px;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .pagination button:hover {
+            border-color: #86efac;
+            color: #15803d;
+        }
+
+        .pagination button.active {
+            background: #15803d;
+            border-color: #15803d;
+            color: white;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        @keyframes fadeDown {
+
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @media (max-width: 991px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 15px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 8px 0 25px;
+            }
+
+            .brand-text,
+            .menu-label,
+            .sidebar a span {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 11px;
+            }
+
+            .sidebar a i {
+                width: auto;
+                font-size: 16px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 20px;
+            }
+
+            .admin-badge span {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .main {
+                padding: 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .top-title {
+                font-size: 19px;
+            }
+
+            .table-tools {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .entries-control {
+                justify-content: space-between;
+            }
+
+            .pagination-area {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
         }
 
     </style>
@@ -97,175 +574,759 @@
 
 <body>
 
-<div class="container-fluid">
+<div class="sidebar">
 
-    <div class="row">
+    <div class="brand">
 
-        <div class="col-md-3 col-lg-2 sidebar">
+        <div class="brand-icon">
+            🌿
+        </div>
 
-            <div class="logo">
-                🌿 Green Planet
+        <span class="brand-text">
+            Green Planet
+        </span>
+
+    </div>
+
+    <div class="menu-label">
+        Main Menu
+    </div>
+
+    <a href="/admin/dashboard">
+
+        <i class="bi bi-grid-1x2-fill"></i>
+
+        <span>
+            Dashboard
+        </span>
+
+    </a>
+
+    <a href="/admin/plants">
+
+        <i class="bi bi-flower1"></i>
+
+        <span>
+            Plants
+        </span>
+
+    </a>
+
+    <a href="/admin/users">
+
+        <i class="bi bi-people-fill"></i>
+
+        <span>
+            Users
+        </span>
+
+    </a>
+
+    <a href="/admin/adoptions">
+
+        <i class="bi bi-tree-fill"></i>
+
+        <span>
+            Adoptions
+        </span>
+
+    </a>
+
+    <a href="/admin/growth"
+       class="active">
+
+        <i class="bi bi-graph-up-arrow"></i>
+
+        <span>
+            Growth Updates
+        </span>
+
+    </a>
+
+    <a href="/admin/certificates">
+
+        <i class="bi bi-award-fill"></i>
+
+        <span>
+            Certificates
+        </span>
+
+    </a>
+
+    <div class="menu-label">
+        Account
+    </div>
+
+    <a href="/logout"
+       class="logout">
+
+        <i class="bi bi-box-arrow-left"></i>
+
+        <span>
+            Logout
+        </span>
+
+    </a>
+
+</div>
+
+<main class="main">
+
+    <div class="topbar">
+
+        <div>
+
+            <div class="top-title">
+                Growth Updates
             </div>
 
-            <a href="/admin/dashboard">
-                📊 Dashboard
-            </a>
-
-            <a href="/admin/plants">
-                🌱 Plants
-            </a>
-
-            <a href="/admin/users">
-                👥 Users
-            </a>
-
-            <a href="/admin/adoptions">
-                🌳 Adoptions
-            </a>
-
-            <a href="/admin/growth" class="active">
-                📈 Growth Updates
-            </a>
-
-            <a href="/admin/certificates">
-                📜 Certificates
-            </a>
-
-            <a href="/logout">
-                🚪 Logout
-            </a>
+            <div class="top-subtitle">
+                Manage growth information for adopted plants.
+            </div>
 
         </div>
 
-        <div class="col-md-9 col-lg-10 main-content">
+        <div class="admin-badge">
 
-            <div class="topbar">
+            <div class="admin-icon">
 
-                <h3 class="mb-1">
-                    Growth Updates
-                </h3>
-
-                <p class="text-muted mb-0">
-                    Update growth information for adopted plants
-                </p>
+                <i class="bi bi-person-fill"></i>
 
             </div>
 
-            <div th:if="${success}"
-                 class="alert alert-success"
-                 th:text="${success}">
-            </div>
-
-            <div class="table-card">
-
-                <div class="table-responsive">
-
-                    <table class="table align-middle">
-
-                        <thead>
-
-                        <tr>
-
-                            <th>User</th>
-                            <th>Plant</th>
-                            <th>Current Height</th>
-                            <th>Adoption Date</th>
-                            <th>Action</th>
-
-                        </tr>
-
-                        </thead>
-
-                        <tbody>
-
-                        <tr th:each="adoption : ${adoptions}">
-
-                            <td>
-
-                                <strong th:text="${adoption.user.name}">
-                                    Arun
-                                </strong>
-
-                                <br>
-
-                                <small class="text-muted"
-                                       th:text="${adoption.user.email}">
-                                    arun@gmail.com
-                                </small>
-
-                            </td>
-
-                            <td>
-
-                                <div class="d-flex align-items-center gap-2">
-
-                                    <div class="plant-icon">
-                                        🌳
-                                    </div>
-
-                                    <strong th:text="${adoption.plant.name}">
-                                        Neem
-                                    </strong>
-
-                                </div>
-
-                            </td>
-
-                            <td>
-
-                                <strong th:text="${adoption.plant.height}">
-                                    120
-                                </strong>
-
-                                cm
-
-                            </td>
-
-                            <td th:text="${adoption.adoptionDate}">
-                                2026-08-30
-                            </td>
-
-                            <td>
-
-                                <a th:href="@{/admin/growth/add/{id}(id=${adoption.id})}"
-                                   class="btn btn-green">
-                                    + Add Update
-                                </a>
-
-                            </td>
-
-                        </tr>
-
-                        <tr th:if="${#lists.isEmpty(adoptions)}">
-
-                            <td colspan="5"
-                                class="text-center text-muted py-5">
-
-                                <div style="font-size: 50px;">
-                                    🌱
-                                </div>
-
-                                <h5>
-                                    No adopted plants available
-                                </h5>
-
-                            </td>
-
-                        </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
+            <span>
+                Administrator
+            </span>
 
         </div>
 
     </div>
 
-</div>
+    <div th:if="${success}"
+         class="alert alert-success"
+         th:text="${success}">
+    </div>
+
+    <section class="table-card">
+
+        <div class="table-header">
+
+            <div class="table-title">
+                Adopted Plants
+            </div>
+
+            <div class="table-subtitle">
+                Select an adoption to add a new growth update.
+            </div>
+
+        </div>
+
+        <div class="table-tools">
+
+            <div class="search-box">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search user, email, plant or date...">
+
+            </div>
+
+            <div class="entries-control">
+
+                Show
+
+                <select id="entriesSelect">
+
+                    <option value="5">
+                        5
+                    </option>
+
+                    <option value="10"
+                            selected>
+                        10
+                    </option>
+
+                    <option value="15">
+                        15
+                    </option>
+
+                    <option value="20">
+                        20
+                    </option>
+
+                </select>
+
+                entries
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table"
+                   id="growthTable">
+
+                <thead>
+
+                <tr>
+
+                    <th data-column="0">
+
+                        User
+
+                        <i class="bi bi-arrow-down-up sort-icon"></i>
+
+                    </th>
+
+                    <th data-column="1">
+
+                        Plant
+
+                        <i class="bi bi-arrow-down-up sort-icon"></i>
+
+                    </th>
+
+                    <th data-column="2">
+
+                        Current Height
+
+                        <i class="bi bi-arrow-down-up sort-icon"></i>
+
+                    </th>
+
+                    <th data-column="3">
+
+                        Adoption Date
+
+                        <i class="bi bi-arrow-down-up sort-icon"></i>
+
+                    </th>
+
+                    <th>
+
+                        Action
+
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="tableBody">
+
+                <tr th:each="adoption : ${adoptions}">
+
+                    <td>
+
+                        <div class="user-cell">
+
+                            <div class="user-icon">
+
+                                <i class="bi bi-person-fill"></i>
+
+                            </div>
+
+                            <div>
+
+                                <div class="user-name"
+                                     th:text="${adoption.user.name}">
+
+                                    Arun
+
+                                </div>
+
+                                <div class="user-email"
+                                     th:text="${adoption.user.email}">
+
+                                    arun@gmail.com
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <div class="plant-cell">
+
+                            <div class="plant-icon">
+                                🌳
+                            </div>
+
+                            <div class="plant-name"
+                                 th:text="${adoption.plant.name}">
+
+                                Neem
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="height-value">
+
+                            <i class="bi bi-rulers"></i>
+
+                            <span th:text="${adoption.plant.height}">
+                                120
+                            </span>
+
+                            cm
+
+                        </span>
+
+                    </td>
+
+                    <td class="date"
+                        th:text="${adoption.adoptionDate}">
+
+                        2026-08-30
+
+                    </td>
+
+                    <td>
+
+                        <a th:href="@{/admin/growth/add/{id}(id=${adoption.id})}"
+                           class="btn-green">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                            Add Update
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(adoptions)}"
+                    id="serverEmptyRow">
+
+                    <td colspan="5"
+                        class="empty-row">
+
+                        <div class="empty-icon">
+
+                            <i class="bi bi-graph-up-arrow"></i>
+
+                        </div>
+
+                        No adopted plants available.
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="pagination-area">
+
+            <div class="table-info"
+                 id="tableInfo">
+
+                Showing 0 to 0 of 0 entries
+
+            </div>
+
+            <div class="pagination"
+                 id="pagination">
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const entriesSelect =
+        document.getElementById("entriesSelect");
+
+    const tableBody =
+        document.getElementById("tableBody");
+
+    const tableInfo =
+        document.getElementById("tableInfo");
+
+    const pagination =
+        document.getElementById("pagination");
+
+    const headers =
+        document.querySelectorAll(
+            "#growthTable thead th[data-column]"
+        );
+
+    let allRows = [];
+
+    let filteredRows = [];
+
+    let currentPage = 1;
+
+    let rowsPerPage = 10;
+
+    let sortColumn = -1;
+
+    let sortDirection = 1;
+
+    function loadRows() {
+
+        allRows =
+            Array.from(
+                tableBody.querySelectorAll("tr")
+            ).filter(function(row) {
+
+                return row.id !== "serverEmptyRow";
+
+            });
+
+        filteredRows =
+            [...allRows];
+
+    }
+
+    function getCellValue(row, column) {
+
+        const cell =
+            row.children[column];
+
+        if (!cell) {
+            return "";
+        }
+
+        return cell.innerText
+            .trim()
+            .toLowerCase();
+
+    }
+
+    function applySearch() {
+
+        const value =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+        filteredRows =
+            allRows.filter(function(row) {
+
+                return row.innerText
+                    .toLowerCase()
+                    .includes(value);
+
+            });
+
+        currentPage = 1;
+
+        renderTable();
+
+    }
+
+    function sortRows(column) {
+
+        if (sortColumn === column) {
+
+            sortDirection *= -1;
+
+        } else {
+
+            sortColumn = column;
+
+            sortDirection = 1;
+
+        }
+
+        filteredRows.sort(function(a, b) {
+
+            const valueA =
+                getCellValue(a, column);
+
+            const valueB =
+                getCellValue(b, column);
+
+            if (column === 2) {
+
+                const numberA =
+                    parseFloat(
+                        valueA.replace(/[^\d.-]/g, "")
+                    ) || 0;
+
+                const numberB =
+                    parseFloat(
+                        valueB.replace(/[^\d.-]/g, "")
+                    ) || 0;
+
+                return (
+                    numberA - numberB
+                ) * sortDirection;
+
+            }
+
+            return valueA.localeCompare(
+                valueB,
+                undefined,
+                {
+                    numeric: true,
+                    sensitivity: "base"
+                }
+            ) * sortDirection;
+
+        });
+
+        currentPage = 1;
+
+        renderTable();
+
+    }
+
+    function renderTable() {
+
+        allRows.forEach(function(row) {
+
+            row.style.display = "none";
+
+        });
+
+        const totalRows =
+            filteredRows.length;
+
+        const totalPages =
+            Math.max(
+                1,
+                Math.ceil(
+                    totalRows / rowsPerPage
+                )
+            );
+
+        if (currentPage > totalPages) {
+
+            currentPage =
+                totalPages;
+
+        }
+
+        const start =
+            (currentPage - 1) *
+            rowsPerPage;
+
+        const end =
+            Math.min(
+                start + rowsPerPage,
+                totalRows
+            );
+
+        for (
+            let i = start;
+            i < end;
+            i++
+        ) {
+
+            filteredRows[i].style.display =
+                "";
+
+        }
+
+        if (totalRows === 0) {
+
+            tableInfo.innerText =
+                "Showing 0 to 0 of 0 entries";
+
+        } else {
+
+            tableInfo.innerText =
+                "Showing " +
+                (start + 1) +
+                " to " +
+                end +
+                " of " +
+                totalRows +
+                " entries";
+
+        }
+
+        renderPagination(totalPages);
+
+    }
+
+    function renderPagination(totalPages) {
+
+        pagination.innerHTML = "";
+
+        const previous =
+            document.createElement("button");
+
+        previous.innerHTML =
+            '<i class="bi bi-chevron-left"></i>';
+
+        previous.disabled =
+            currentPage === 1;
+
+        previous.onclick =
+            function() {
+
+                if (currentPage > 1) {
+
+                    currentPage--;
+
+                    renderTable();
+
+                }
+
+            };
+
+        pagination.appendChild(previous);
+
+        let startPage =
+            Math.max(
+                1,
+                currentPage - 2
+            );
+
+        let endPage =
+            Math.min(
+                totalPages,
+                startPage + 4
+            );
+
+        if (
+            endPage - startPage < 4
+        ) {
+
+            startPage =
+                Math.max(
+                    1,
+                    endPage - 4
+                );
+
+        }
+
+        for (
+            let page = startPage;
+            page <= endPage;
+            page++
+        ) {
+
+            const button =
+                document.createElement("button");
+
+            button.innerText =
+                page;
+
+            if (
+                page === currentPage
+            ) {
+
+                button.classList.add(
+                    "active"
+                );
+
+            }
+
+            button.onclick =
+                function() {
+
+                    currentPage =
+                        page;
+
+                    renderTable();
+
+                };
+
+            pagination.appendChild(
+                button
+            );
+
+        }
+
+        const next =
+            document.createElement("button");
+
+        next.innerHTML =
+            '<i class="bi bi-chevron-right"></i>';
+
+        next.disabled =
+            currentPage === totalPages;
+
+        next.onclick =
+            function() {
+
+                if (
+                    currentPage < totalPages
+                ) {
+
+                    currentPage++;
+
+                    renderTable();
+
+                }
+
+            };
+
+        pagination.appendChild(next);
+
+    }
+
+    searchInput.addEventListener(
+        "input",
+        applySearch
+    );
+
+    entriesSelect.addEventListener(
+        "change",
+        function() {
+
+            rowsPerPage =
+                parseInt(
+                    entriesSelect.value
+                );
+
+            currentPage = 1;
+
+            renderTable();
+
+        }
+    );
+
+    headers.forEach(function(header) {
+
+        header.addEventListener(
+            "click",
+            function() {
+
+                const column =
+                    parseInt(
+                        header.dataset.column
+                    );
+
+                sortRows(column);
+
+            }
+        );
+
+    });
+
+    loadRows();
+
+    renderTable();
+
+</script>
 
 </body>
 

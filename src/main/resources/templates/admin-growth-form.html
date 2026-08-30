@@ -6,52 +6,498 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Add Growth Update - Green Planet</title>
+    <title>Add Growth Update | Green Planet</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
     <style>
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #f4f7f5;
-            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f7f6;
+            font-family: 'Inter', sans-serif;
+            color: #334155;
         }
 
-        .navbar {
-            background: #14532d;
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 235px;
+            height: 100vh;
+            padding: 22px 14px;
+            background: #082c1a;
+            z-index: 1000;
+            overflow-y: auto;
         }
 
-        .navbar-brand,
-        .nav-link {
-            color: white !important;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px 25px;
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #22c55e;
+            border-radius: 10px;
+        }
+
+        .menu-label {
+            margin: 12px 10px 8px;
+            color: #6ee7a0;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 4px;
+            padding: 10px 12px;
+            color: #bbf7d0;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+        .sidebar a i {
+            width: 18px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(34,197,94,0.12);
+            transform: translateX(3px);
+        }
+
+        .sidebar a.active {
+            color: white;
+            background: #15803d;
+            box-shadow: 0 5px 15px rgba(21,128,61,0.2);
+        }
+
+        .sidebar .logout {
+            margin-top: 22px;
+            color: #fecaca;
+        }
+
+        .sidebar .logout:hover {
+            background: rgba(239,68,68,0.12);
+            color: #fee2e2;
+        }
+
+        .main {
+            margin-left: 235px;
+            min-height: 100vh;
+            padding: 24px 28px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            animation: fadeDown 0.5s ease;
+        }
+
+        .top-title {
+            color: #14532d;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .top-subtitle {
+            margin-top: 4px;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .admin-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            background: white;
+            border: 1px solid #e5ebe7;
+            border-radius: 20px;
+            color: #475569;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .admin-icon {
+            width: 29px;
+            height: 29px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 50%;
+            font-size: 13px;
         }
 
         .form-card {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 25px;
             background: white;
-            border-radius: 18px;
-            padding: 35px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5ebe7;
+            border-radius: 15px;
+            box-shadow: 0 4px 17px rgba(15,23,42,0.035);
+            animation: fadeUp 0.6s ease;
+        }
+
+        .form-title {
+            color: #14532d;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .form-subtitle {
+            color: #94a3b8;
+            font-size: 9px;
+            margin-top: 4px;
         }
 
         .plant-summary {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 22px 0;
+            padding: 14px;
             background: #f0fdf4;
-            border-radius: 15px;
+            border: 1px solid #dcfce7;
+            border-radius: 12px;
+        }
+
+        .plant-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #dcfce7;
+            border-radius: 12px;
+            font-size: 28px;
+        }
+
+        .plant-name {
+            color: #166534;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .plant-info {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 9px;
+        }
+
+        .current-height {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .current-height-label {
+            color: #94a3b8;
+            font-size: 8px;
+        }
+
+        .current-height-value {
+            color: #15803d;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .form-section {
+            margin-top: 22px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 14px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .section-title i {
+            color: #15803d;
+            font-size: 13px;
+        }
+
+        .form-label {
+            margin-bottom: 6px;
+            color: #475569;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .form-control {
+            min-height: 37px;
+            border: 1px solid #dfe7e2;
+            border-radius: 8px;
+            color: #334155;
+            font-size: 10px;
+            box-shadow: none;
+        }
+
+        .form-control:focus {
+            border-color: #86efac;
+            box-shadow: 0 0 0 3px rgba(134,239,172,0.15);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .input-group-text {
+            background: #f8faf9;
+            border: 1px solid #dfe7e2;
+            color: #64748b;
+            font-size: 9px;
+        }
+
+        .upload-box {
             padding: 20px;
-            margin-bottom: 25px;
+            text-align: center;
+            background: #f8faf9;
+            border: 1px dashed #a7d9b7;
+            border-radius: 11px;
+            transition: 0.2s;
+        }
+
+        .upload-box:hover {
+            background: #f0fdf4;
+            border-color: #4ade80;
+        }
+
+        .upload-icon {
+            margin-bottom: 7px;
+            color: #15803d;
+            font-size: 25px;
+        }
+
+        .upload-title {
+            color: #475569;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .upload-text {
+            margin-top: 3px;
+            color: #94a3b8;
+            font-size: 8px;
+        }
+
+        .upload-box .form-control {
+            margin-top: 12px;
+            background: white;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #edf2ef;
         }
 
         .btn-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 18px;
             background: #15803d;
             color: white;
             border: none;
             border-radius: 8px;
-            padding: 11px 25px;
+            font-size: 9px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
         }
 
         .btn-green:hover {
             background: #166534;
             color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 17px;
+            background: white;
+            color: #64748b;
+            border: 1px solid #dfe7e2;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #f8faf9;
+            color: #334155;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        @keyframes fadeDown {
+
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @media (max-width: 991px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 15px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 8px 0 25px;
+            }
+
+            .brand-text,
+            .menu-label,
+            .sidebar a span {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 11px;
+            }
+
+            .sidebar a i {
+                width: auto;
+                font-size: 16px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 20px;
+            }
+
+            .admin-badge span {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .main {
+                padding: 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .top-title {
+                font-size: 19px;
+            }
+
+            .form-card {
+                padding: 18px;
+            }
+
+            .plant-summary {
+                align-items: flex-start;
+            }
+
+            .current-height {
+                margin-left: auto;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .plant-summary {
+                flex-wrap: wrap;
+            }
+
+            .current-height {
+                width: 100%;
+                margin-left: 69px;
+                text-align: left;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-green,
+            .btn-cancel {
+                justify-content: center;
+            }
+
         }
 
     </style>
@@ -60,112 +506,255 @@
 
 <body>
 
-<nav class="navbar">
+<div class="sidebar">
 
-    <div class="container">
+    <div class="brand">
 
-        <a class="navbar-brand fw-bold fs-4"
-           href="/admin/dashboard">
-            🌿 Green Planet Admin
-        </a>
+        <div class="brand-icon">
+            🌿
+        </div>
+
+        <span class="brand-text">
+            Green Planet
+        </span>
+
+    </div>
+
+    <div class="menu-label">
+        Main Menu
+    </div>
+
+    <a href="/admin/dashboard">
+
+        <i class="bi bi-grid-1x2-fill"></i>
+
+        <span>
+            Dashboard
+        </span>
+
+    </a>
+
+    <a href="/admin/plants">
+
+        <i class="bi bi-flower1"></i>
+
+        <span>
+            Plants
+        </span>
+
+    </a>
+
+    <a href="/admin/users">
+
+        <i class="bi bi-people-fill"></i>
+
+        <span>
+            Users
+        </span>
+
+    </a>
+
+    <a href="/admin/adoptions">
+
+        <i class="bi bi-tree-fill"></i>
+
+        <span>
+            Adoptions
+        </span>
+
+    </a>
+
+    <a href="/admin/growth"
+       class="active">
+
+        <i class="bi bi-graph-up-arrow"></i>
+
+        <span>
+            Growth Updates
+        </span>
+
+    </a>
+
+    <a href="/admin/certificates">
+
+        <i class="bi bi-award-fill"></i>
+
+        <span>
+            Certificates
+        </span>
+
+    </a>
+
+    <div class="menu-label">
+        Account
+    </div>
+
+    <a href="/logout"
+       class="logout">
+
+        <i class="bi bi-box-arrow-left"></i>
+
+        <span>
+            Logout
+        </span>
+
+    </a>
+
+</div>
+
+<main class="main">
+
+    <div class="topbar">
 
         <div>
 
-            <a class="nav-link d-inline-block me-4"
-               href="/admin/dashboard">
-                Dashboard
-            </a>
+            <div class="top-title">
+                Add Growth Update
+            </div>
 
-            <a class="nav-link d-inline-block me-4"
-               href="/admin/growth">
-                Growth Updates
-            </a>
+            <div class="top-subtitle">
+                Record the latest growth information for this adopted plant.
+            </div>
 
-            <a class="btn btn-light rounded-pill px-4"
-               href="/logout">
-                Logout
-            </a>
+        </div>
+
+        <div class="admin-badge">
+
+            <div class="admin-icon">
+
+                <i class="bi bi-person-fill"></i>
+
+            </div>
+
+            <span>
+                Administrator
+            </span>
 
         </div>
 
     </div>
 
-</nav>
+    <div class="form-card">
 
-<div class="container py-5">
+        <div class="form-title">
+            Growth Update
+        </div>
 
-    <div class="row justify-content-center">
+        <div class="form-subtitle">
+            Enter the latest measurements and condition of the plant.
+        </div>
 
-        <div class="col-lg-8">
+        <div class="plant-summary">
 
-            <div class="form-card">
+            <div class="plant-icon">
+                🌳
+            </div>
 
-                <h2 class="text-success fw-bold mb-4">
-                    Add Growth Update 📈
-                </h2>
+            <div>
 
-                <div class="plant-summary">
+                <div class="plant-name"
+                     th:text="${adoption.plant.name}">
+                    Neem
+                </div>
 
-                    <h4 class="text-success">
+                <div class="plant-info">
 
-                        <span th:text="${adoption.plant.name}">
-                            Neem
-                        </span>
+                    Adopted by
+                    <strong th:text="${adoption.user.name}">
+                        Arun
+                    </strong>
 
-                    </h4>
+                    ·
 
-                    <p class="mb-1">
-
-                        Adopted by:
-
-                        <strong th:text="${adoption.user.name}">
-                            Arun
-                        </strong>
-
-                    </p>
-
-                    <p class="mb-0">
-
-                        Current Height:
-
-                        <strong th:text="${adoption.plant.height}">
-                            120
-                        </strong>
-
-                        cm
-
-                    </p>
+                    <span th:text="${adoption.user.email}">
+                        arun@gmail.com
+                    </span>
 
                 </div>
 
-                <form action="/admin/growth/save"
-                      method="post"
-                      enctype="multipart/form-data"
-                      th:object="${growthUpdate}">
+            </div>
 
-                    <input type="hidden"
-                           name="adoptionId"
-                           th:value="${adoption.id}">
+            <div class="current-height">
 
-                    <div class="mb-3">
+                <div class="current-height-label">
+                    Current Height
+                </div>
+
+                <div class="current-height-value">
+
+                    <span th:text="${adoption.plant.height}">
+                        120
+                    </span>
+
+                    cm
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <form action="/admin/growth/save"
+              method="post"
+              enctype="multipart/form-data"
+              th:object="${growthUpdate}">
+
+            <input type="hidden"
+                   name="adoptionId"
+                   th:value="${adoption.id}">
+
+            <div class="form-section">
+
+                <div class="section-title">
+
+                    <i class="bi bi-rulers"></i>
+
+                    Growth Details
+
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
 
                         <label class="form-label">
+
                             New Plant Height (cm)
+
+                            <span class="required">
+                                *
+                            </span>
+
                         </label>
 
-                        <input type="number"
-                               step="0.01"
-                               class="form-control"
-                               th:field="*{height}"
-                               placeholder="Enter current height"
-                               required>
+                        <div class="input-group">
+
+                            <input type="number"
+                                   step="0.01"
+                                   min="0"
+                                   class="form-control"
+                                   th:field="*{height}"
+                                   placeholder="Enter new height"
+                                   required>
+
+                            <span class="input-group-text">
+                                cm
+                            </span>
+
+                        </div>
 
                     </div>
 
-                    <div class="mb-3">
+                    <div class="col-md-6">
 
                         <label class="form-label">
+
                             Update Date
+
+                            <span class="required">
+                                *
+                            </span>
+
                         </label>
 
                         <input type="date"
@@ -175,56 +764,100 @@
 
                     </div>
 
-                    <div class="mb-4">
-
-                        <label class="form-label">
-                            Growth Description
-                        </label>
-
-                        <textarea class="form-control"
-                                  rows="5"
-                                  th:field="*{description}"
-                                  placeholder="Describe the plant growth and condition"
-                                  required></textarea>
-
-                    </div>
-
-                    <div class="mb-4">
-
-                        <label class="form-label">
-                            Growth Photo
-                        </label>
-
-                        <input type="file"
-                               name="growthPhoto"
-                               class="form-control"
-                               accept="image/*">
-
-                        <small class="text-muted">
-                            Upload JPG, JPEG, PNG or WEBP image.
-                        </small>
-
-                    </div>
-
-                    <button type="submit"
-                            class="btn btn-green">
-                        Save Growth Update
-                    </button>
-
-                    <a href="/admin/growth"
-                       class="btn btn-outline-secondary ms-2">
-                        Cancel
-                    </a>
-
-                </form>
+                </div>
 
             </div>
 
-        </div>
+            <div class="form-section">
+
+                <div class="section-title">
+
+                    <i class="bi bi-card-text"></i>
+
+                    Growth Description
+
+                </div>
+
+                <label class="form-label">
+
+                    Plant Condition
+
+                    <span class="required">
+                        *
+                    </span>
+
+                </label>
+
+                <textarea class="form-control"
+                          rows="4"
+                          th:field="*{description}"
+                          placeholder="Describe the plant's growth, health, condition and any observations..."
+                          required></textarea>
+
+            </div>
+
+            <div class="form-section">
+
+                <div class="section-title">
+
+                    <i class="bi bi-camera-fill"></i>
+
+                    Growth Photo
+
+                </div>
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">
+
+                        <i class="bi bi-cloud-arrow-up"></i>
+
+                    </div>
+
+                    <div class="upload-title">
+                        Upload Plant Growth Photo
+                    </div>
+
+                    <div class="upload-text">
+                        JPG, JPEG, PNG or WEBP · Optional
+                    </div>
+
+                    <input type="file"
+                           name="growthPhoto"
+                           class="form-control"
+                           accept="image/jpeg,image/png,image/webp">
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="btn-green">
+
+                    <i class="bi bi-check-lg"></i>
+
+                    Save Growth Update
+
+                </button>
+
+                <a href="/admin/growth"
+                   class="btn-cancel">
+
+                    <i class="bi bi-x-lg"></i>
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
 
     </div>
 
-</div>
+</main>
 
 </body>
 

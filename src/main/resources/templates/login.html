@@ -1,52 +1,492 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login - Green Planet</title>
+    <title>Login | Green Planet</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', sans-serif;
+            background:
+                    radial-gradient(circle at 10% 20%, rgba(134, 239, 172, 0.35), transparent 30%),
+                    radial-gradient(circle at 90% 80%, rgba(187, 247, 208, 0.4), transparent 30%),
+                    linear-gradient(135deg, #ecfdf5, #f0fdf4, #ffffff);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
         }
 
         .navbar {
-            background: #14532d;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            background: rgba(11, 61, 36, 0.95);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
         }
 
-        .navbar-brand,
-        .nav-link {
+        .navbar-brand {
             color: white !important;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            background: #22c55e;
+            border-radius: 12px;
+        }
+
+        .home-link {
+            color: #d1fae5 !important;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .home-link:hover {
+            color: white !important;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .register-link {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background: white;
+            color: #14532d !important;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .register-link:hover {
+            background: #dcfce7;
+            transform: translateY(-2px);
+        }
+
+        .page {
+            min-height: 100vh;
+            padding-top: 90px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.45;
+            animation: floatLeaf 5s ease-in-out infinite;
+        }
+
+        .leaf-one {
+            top: 18%;
+            left: 8%;
+        }
+
+        .leaf-two {
+            top: 30%;
+            right: 8%;
+            animation-delay: 1s;
+        }
+
+        .leaf-three {
+            bottom: 15%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .leaf-four {
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 1.5s;
+        }
+
+        .login-wrapper {
+            animation: cardEntrance 0.9s ease forwards;
         }
 
         .login-card {
+            position: relative;
+            padding: 45px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 28px;
+            box-shadow: 0 25px 70px rgba(15, 61, 33, 0.12);
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            top: -90px;
+            right: -90px;
+            background: #dcfce7;
+            border-radius: 50%;
+        }
+
+        .login-card::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            bottom: -60px;
+            left: -60px;
+            background: #ecfdf5;
+            border-radius: 50%;
+        }
+
+        .login-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-logo {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            border-radius: 22px;
+            font-size: 38px;
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.12);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .login-title {
+            color: #14532d;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .login-subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .form-label {
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #16a34a;
+            z-index: 5;
+        }
+
+        .form-control {
+            height: 52px;
+            padding-left: 45px;
+            padding-right: 45px;
+            border: 1px solid #d1d5db;
+            border-radius: 13px;
+            font-size: 14px;
+            background: #fafffb;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
             background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
         }
 
-        .btn-green {
-            background: #15803d;
-            color: white;
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
             border: none;
-            border-radius: 25px;
-            padding: 12px;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            z-index: 5;
         }
 
-        .btn-green:hover {
-            background: #166534;
+        .password-toggle:hover {
+            color: #15803d;
+        }
+
+        .btn-login {
+            width: 100%;
+            height: 52px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #15803d, #16a34a);
             color: white;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(21, 128, 61, 0.22);
+            transition: 0.3s;
         }
 
-        .logo {
-            font-size: 50px;
+        .btn-login:hover {
+            background: linear-gradient(135deg, #166534, #15803d);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(21, 128, 61, 0.28);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .register-text {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .register-text a {
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        .register-text a:hover {
+            color: #166534;
+        }
+
+        .secure-text {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .alert {
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        .alert-danger {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .side-content {
+            padding-left: 50px;
+            animation: sideEntrance 1s ease forwards;
+        }
+
+        .side-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .side-content h1 {
+            margin-top: 20px;
+            color: #14532d;
+            font-size: 48px;
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        .side-content h1 span {
+            color: #16a34a;
+        }
+
+        .side-content p {
+            max-width: 480px;
+            margin-top: 20px;
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .benefit-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 10px;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes sideEntrance {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        @keyframes floatLeaf {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(10deg);
+            }
+        }
+
+        @media (max-width: 991px) {
+
+            .side-content {
+                display: none;
+            }
+
+            .login-card {
+                max-width: 520px;
+                margin: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .navbar-brand {
+                font-size: 18px;
+            }
+
+            .logo-box {
+                width: 35px;
+                height: 35px;
+            }
+
+            .home-link {
+                display: none;
+            }
+
+            .register-link {
+                margin-left: 0;
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+
+            .page {
+                padding: 100px 15px 40px;
+            }
+
+            .login-card {
+                padding: 30px 22px;
+                border-radius: 22px;
+            }
+
+            .login-title {
+                font-size: 26px;
+            }
+
+            .login-logo {
+                width: 65px;
+                height: 65px;
+                font-size: 32px;
+            }
         }
     </style>
 </head>
@@ -54,99 +494,215 @@
 <body>
 
 <nav class="navbar">
+
     <div class="container">
 
-        <a class="navbar-brand fw-bold fs-4" href="/">
-            🌿 Green Planet
-        </a>
+        <div class="d-flex align-items-center justify-content-between">
 
-        <a class="nav-link" href="/register">
-            Register
-        </a>
+            <a class="navbar-brand" href="/">
+                <span class="logo-box">🌿</span>
+                Green Planet
+            </a>
+
+            <div class="d-flex align-items-center">
+
+                <a href="/" class="home-link">
+                    <i class="bi bi-house me-1"></i>
+                    Home
+                </a>
+
+                <a href="/register" class="register-link">
+                    Create Account
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
+
 </nav>
 
-<div class="container">
+<div class="page">
 
-    <div class="row justify-content-center align-items-center"
-         style="min-height: 90vh;">
+    <div class="leaf leaf-one">🍃</div>
+    <div class="leaf leaf-two">🌿</div>
+    <div class="leaf leaf-three">🍀</div>
+    <div class="leaf leaf-four">🌱</div>
 
-        <div class="col-md-6 col-lg-5">
+    <div class="container">
 
-            <div class="login-card">
+        <div class="row align-items-center justify-content-center">
 
-                <div class="text-center mb-4">
+            <div class="col-lg-5 order-2 order-lg-1">
 
-                    <div class="logo">🌿</div>
+                <div class="login-wrapper">
 
-                    <h2 class="fw-bold text-success">
-                        Welcome Back
-                    </h2>
+                    <div class="login-card">
 
-                    <p class="text-muted">
-                        Login to manage your adopted plants.
+                        <div class="login-content">
+
+                            <div class="text-center">
+
+                                <div class="login-logo">
+                                    🌿
+                                </div>
+
+                                <h2 class="login-title">
+                                    Welcome Back
+                                </h2>
+
+                                <p class="login-subtitle">
+                                    Login to continue your Green Planet journey
+                                </p>
+
+                            </div>
+
+                            <div th:if="${error}"
+                                 class="alert alert-danger mt-4"
+                                 th:text="${error}">
+                            </div>
+
+                            <div th:if="${success}"
+                                 class="alert alert-success mt-4"
+                                 th:text="${success}">
+                            </div>
+
+                            <form action="/login" method="post" class="mt-4">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Email Address
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <i class="bi bi-envelope input-icon"></i>
+
+                                        <input type="email"
+                                               name="email"
+                                               class="form-control"
+                                               placeholder="Enter your email"
+                                               autocomplete="email"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-4">
+
+                                    <label class="form-label">
+                                        Password
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <i class="bi bi-lock input-icon"></i>
+
+                                        <input type="password"
+                                               name="password"
+                                               id="password"
+                                               class="form-control"
+                                               placeholder="Enter your password"
+                                               autocomplete="current-password"
+                                               required>
+
+                                        <button type="button"
+                                                class="password-toggle"
+                                                onclick="togglePassword()">
+
+                                            <i class="bi bi-eye" id="eyeIcon"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="btn-login">
+                                    Login
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+
+                            </form>
+
+                            <div class="divider">
+                                OR
+                            </div>
+
+                            <div class="text-center register-text">
+
+                                Don't have an account?
+
+                                <a href="/register">
+                                    Create one
+                                </a>
+
+                            </div>
+
+                            <div class="secure-text">
+                                <i class="bi bi-shield-check"></i>
+                                Your account information is secure
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 order-1 order-lg-2">
+
+                <div class="side-content">
+
+                    <div class="side-badge">
+                        🌱 WELCOME TO GREEN PLANET
+                    </div>
+
+                    <h1>
+                        Grow Your Journey.<br>
+                        <span>Grow With Nature.</span>
+                    </h1>
+
+                    <p>
+                        Access your Green Planet account to manage
+                        your adopted plants, monitor their growth,
+                        and continue making a positive impact.
                     </p>
 
-                </div>
+                    <div class="benefit">
 
-                <div th:if="${error}"
-                     class="alert alert-danger"
-                     th:text="${error}">
-                </div>
+                        <div class="benefit-icon">
+                            <i class="bi bi-flower1"></i>
+                        </div>
 
-                <div th:if="${success}"
-                     class="alert alert-success"
-                     th:text="${success}">
-                </div>
-
-                <form action="/login" method="post">
-
-                    <div class="mb-3">
-
-                        <label class="form-label">
-                            Email
-                        </label>
-
-                        <input type="email"
-                               name="email"
-                               class="form-control"
-                               placeholder="Enter your email"
-                               required>
+                        Discover and adopt plants
 
                     </div>
 
-                    <div class="mb-4">
+                    <div class="benefit">
 
-                        <label class="form-label">
-                            Password
-                        </label>
+                        <div class="benefit-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
 
-                        <input type="password"
-                               name="password"
-                               class="form-control"
-                               placeholder="Enter your password"
-                               required>
+                        Track your plant growth
 
                     </div>
 
-                    <button type="submit"
-                            class="btn btn-green w-100">
-                        Login 🌱
-                    </button>
+                    <div class="benefit">
 
-                </form>
+                        <div class="benefit-icon">
+                            <i class="bi bi-globe2"></i>
+                        </div>
 
-                <div class="text-center mt-4">
+                        Contribute to a greener future
 
-                    <span class="text-muted">
-                        Don't have an account?
-                    </span>
-
-                    <a href="/register"
-                       class="text-success fw-bold text-decoration-none">
-                        Register
-                    </a>
+                    </div>
 
                 </div>
 
@@ -157,6 +713,31 @@
     </div>
 
 </div>
+
+<script>
+
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+        const icon = document.getElementById("eyeIcon");
+
+        if (password.type === "password") {
+
+            password.type = "text";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+
+        } else {
+
+            password.type = "password";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+
+        }
+
+    }
+
+</script>
 
 </body>
 </html>

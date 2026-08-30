@@ -1,81 +1,636 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Green Planet</title>
+    <title>Green Planet | Smart Plant Adoption</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f5faf5;
+            font-family: 'Inter', sans-serif;
+            background: #f6fbf7;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
         }
 
         .navbar {
-            background: #14532d;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 0;
+            background: #0b3d24;
+            transition: 0.3s ease;
         }
 
-        .navbar-brand,
-        .nav-link {
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(11, 61, 36, 0.97);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
             color: white !important;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            background: #22c55e;
+            border-radius: 12px;
+        }
+
+        .nav-link {
+            color: #d1fae5 !important;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 15px !important;
+            margin: 0 2px;
+            border-radius: 10px;
+            transition: 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link.active {
+            color: white !important;
+            background: rgba(34, 197, 94, 0.18);
+        }
+
+        .register-btn {
+            margin-left: 12px;
+            padding: 11px 22px !important;
+            color: #14532d !important;
+            background: white;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .register-btn:hover {
+            background: #dcfce7;
+            color: #14532d !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
         }
 
         .hero {
-            min-height: 600px;
+            min-height: 100vh;
+            padding-top: 100px;
             display: flex;
             align-items: center;
-            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+            overflow: hidden;
+            background:
+                    radial-gradient(circle at 80% 20%, rgba(134, 239, 172, 0.45), transparent 30%),
+                    radial-gradient(circle at 10% 80%, rgba(187, 247, 208, 0.55), transparent 35%),
+                    linear-gradient(135deg, #ecfdf5, #f0fdf4, #ffffff);
+        }
+
+        .hero-content {
+            animation: fadeUp 1s ease;
+        }
+
+        .badge-green {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 13px;
+            font-weight: 700;
         }
 
         .hero h1 {
-            font-size: 55px;
-            font-weight: 700;
+            margin-top: 20px;
+            font-size: clamp(45px, 6vw, 72px);
+            line-height: 1.08;
+            font-weight: 800;
             color: #14532d;
         }
 
+        .hero h1 span {
+            color: #16a34a;
+        }
+
         .hero p {
-            font-size: 19px;
-            color: #4b5563;
+            max-width: 650px;
+            margin-top: 25px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #64748b;
         }
 
         .btn-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            padding: 14px 25px;
+            border-radius: 30px;
             background: #15803d;
             color: white;
-            border-radius: 30px;
-            padding: 12px 28px;
-            border: none;
+            font-weight: 700;
+            transition: 0.3s;
         }
 
         .btn-green:hover {
             background: #166534;
             color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(21, 128, 61, 0.25);
         }
 
-        .plant-icon {
+        .btn-outline-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            margin-left: 8px;
+            padding: 13px 25px;
+            border: 1px solid #86efac;
+            border-radius: 30px;
+            color: #166534;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline-green:hover {
+            background: #dcfce7;
+            color: #14532d;
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .plant-circle {
+            width: 360px;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 30px 70px rgba(20, 83, 45, 0.14);
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .main-plant {
             font-size: 180px;
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 35px;
+            animation: leafFloat 4s ease-in-out infinite;
+        }
+
+        .leaf-one {
+            top: 15%;
+            left: 10%;
+        }
+
+        .leaf-two {
+            top: 20%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        .leaf-three {
+            bottom: 15%;
+            left: 8%;
+            animation-delay: 2s;
+        }
+
+        .leaf-four {
+            bottom: 8%;
+            right: 15%;
+            animation-delay: 1.5s;
+        }
+
+        .bubble {
+            position: absolute;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            color: #166534;
+            font-size: 13px;
+            font-weight: 700;
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .bubble-one {
+            left: 0;
+            top: 25%;
+        }
+
+        .bubble-two {
+            right: 0;
+            bottom: 25%;
+            animation-delay: 1s;
+        }
+
+        .stats {
+            margin-top: -55px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-box {
+            padding: 30px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat {
             text-align: center;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            color: #15803d;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .stat-text {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .section {
+            padding: 110px 0;
+        }
+
+        .section-label {
+            color: #16a34a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .section-title {
+            margin-top: 8px;
+            color: #14532d;
+            font-size: 44px;
+            font-weight: 800;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: 15px auto;
+            color: #64748b;
+            line-height: 1.8;
         }
 
         .feature-card {
-            border: none;
-            border-radius: 18px;
-            padding: 30px;
             height: 100%;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            padding: 35px;
+            background: white;
+            border-radius: 22px;
+            border: 1px solid #ecfdf5;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+            transition: 0.35s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
         }
 
         .feature-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 18px;
+            font-size: 30px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: #15803d;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .feature-card h4 {
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            margin-top: 12px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .mission {
+            padding: 100px 0;
+            background: #14532d;
+            color: white;
+        }
+
+        .mission h2 {
             font-size: 45px;
+            font-weight: 800;
+        }
+
+        .mission p {
+            color: #d1fae5;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .mission-card {
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+        }
+
+        .mission-card i {
+            font-size: 40px;
+            color: #86efac;
+        }
+
+        .cta {
+            padding: 100px 0;
+            background: #f0fdf4;
+        }
+
+        .cta-box {
+            padding: 65px 30px;
+            text-align: center;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.07);
+        }
+
+        .cta-box h2 {
+            color: #14532d;
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+        .cta-box p {
+            max-width: 650px;
+            margin: 15px auto;
+            color: #64748b;
+            line-height: 1.8;
         }
 
         footer {
-            background: #14532d;
+            padding: 70px 0 25px;
+            background: #082c1a;
             color: white;
-            padding: 25px;
+        }
+
+        .footer-brand {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .footer-text {
+            max-width: 350px;
+            margin-top: 15px;
+            color: #bbf7d0;
+            line-height: 1.8;
+        }
+
+        .footer-title {
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #bbf7d0;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .social:hover {
+            background: #22c55e;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #86efac;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        @keyframes leafFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        @media (max-width: 991px) {
+
+            .navbar-collapse {
+                margin-top: 15px;
+                padding: 20px;
+                background: #0b3d24;
+                border-radius: 15px;
+            }
+
+            .register-btn {
+                margin-left: 0;
+                margin-top: 8px;
+                display: inline-block;
+            }
+
+            .hero {
+                padding-top: 130px;
+            }
+
+            .hero-visual {
+                height: 400px;
+                margin-top: 30px;
+            }
+
+            .plant-circle {
+                width: 300px;
+                height: 300px;
+            }
+
+            .main-plant {
+                font-size: 140px;
+            }
+        }
+
+        @media (max-width: 767px) {
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .btn-outline-green {
+                margin-left: 0;
+            }
+
+            .stats {
+                margin-top: 20px;
+            }
+
+            .stat {
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .stat:last-child {
+                border-bottom: none;
+            }
+
+            .section {
+                padding: 75px 0;
+            }
+
+            .section-title {
+                font-size: 34px;
+            }
+
+            .mission h2 {
+                font-size: 34px;
+            }
+
+            .cta-box h2 {
+                font-size: 32px;
+            }
+
+            .hero-visual {
+                height: 350px;
+            }
+
+            .plant-circle {
+                width: 250px;
+                height: 250px;
+            }
+
+            .main-plant {
+                font-size: 115px;
+            }
+
+            .bubble {
+                font-size: 11px;
+            }
         }
     </style>
 </head>
@@ -83,22 +638,59 @@
 <body>
 
 <nav class="navbar navbar-expand-lg">
+
     <div class="container">
 
-        <a class="navbar-brand fw-bold fs-4" href="/">
-            🌿 Green Planet
+        <a class="navbar-brand" href="/">
+            <span class="logo-box">🌿</span>
+            Green Planet
         </a>
 
-        <div>
-            <a class="nav-link d-inline-block me-3" href="/">Home</a>
-            <a class="nav-link d-inline-block me-3" href="/plants">Plants</a>
-            <a class="nav-link d-inline-block me-3" href="/login">Login</a>
-            <a class="btn btn-light rounded-pill px-4" href="/register">
-                Register
-            </a>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">
+                        <i class="bi bi-house me-1"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/plants">
+                        <i class="bi bi-flower1 me-1"></i>
+                        Plants
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/login">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        Login
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link register-btn" href="/register">
+                        Get Started
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </li>
+
+            </ul>
+
         </div>
 
     </div>
+
 </nav>
 
 <section class="hero">
@@ -107,38 +699,62 @@
 
         <div class="row align-items-center">
 
-            <div class="col-md-7">
+            <div class="col-lg-7 hero-content">
+
+                <div class="badge-green">
+                    🌱 Smart Plant Adoption Platform
+                </div>
 
                 <h1>
                     Adopt a Plant.<br>
-                    Nurture Life. 🌱
+                    <span>Grow a Greener Future.</span>
                 </h1>
 
-                <p class="mt-4">
-                    Discover beautiful plants, adopt them, and monitor
-                    their growth throughout their journey.
-                    Together, let's build a greener planet.
+                <p>
+                    Discover beautiful plants, adopt your favourite ones,
+                    and monitor their growth journey. Green Planet makes
+                    plant adoption simple, meaningful, and connected.
                 </p>
 
-                <div class="mt-4">
+                <div>
 
-                    <a href="/plants" class="btn btn-green me-2">
-                        Explore Plants 🌿
+                    <a href="/plants" class="btn-green">
+                        Explore Plants
+                        <i class="bi bi-arrow-right"></i>
                     </a>
 
-                    <a href="/register"
-                       class="btn btn-outline-success rounded-pill px-4 py-2">
+                    <a href="/register" class="btn-outline-green">
                         Join Green Planet
+                        <i class="bi bi-person-plus"></i>
                     </a>
 
                 </div>
 
             </div>
 
-            <div class="col-md-5">
-                <div class="plant-icon">
-                    🌳
+            <div class="col-lg-5">
+
+                <div class="hero-visual">
+
+                    <div class="plant-circle">
+                        <div class="main-plant">🌳</div>
+                    </div>
+
+                    <div class="leaf leaf-one">🍃</div>
+                    <div class="leaf leaf-two">🌿</div>
+                    <div class="leaf leaf-three">🍀</div>
+                    <div class="leaf leaf-four">🌱</div>
+
+                    <div class="bubble bubble-one">
+                        ❤️ Adopt with love
+                    </div>
+
+                    <div class="bubble bubble-two">
+                        📈 Track growth
+                    </div>
+
                 </div>
+
             </div>
 
         </div>
@@ -147,73 +763,132 @@
 
 </section>
 
-<section class="py-5">
+<section class="stats">
+
+    <div class="container">
+
+        <div class="stats-box">
+
+            <div class="row">
+
+                <div class="col-md-3 col-6 stat">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-text">Plants Available</div>
+                </div>
+
+                <div class="col-md-3 col-6 stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-text">Happy Adopters</div>
+                </div>
+
+                <div class="col-md-3 col-6 stat">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-text">Plant Species</div>
+                </div>
+
+                <div class="col-md-3 col-6 stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-text">Green Initiative</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
 
     <div class="container">
 
         <div class="text-center mb-5">
 
-            <h2 class="fw-bold text-success">
-                Why Green Planet?
+            <div class="section-label">
+                Why Green Planet
+            </div>
+
+            <h2 class="section-title">
+                Everything You Need to Grow
             </h2>
 
-            <p class="text-muted">
-                A simple way to adopt, care for and track plants.
+            <p class="section-description">
+                A simple platform designed to make plant adoption,
+                care, and growth monitoring easier.
             </p>
 
         </div>
 
         <div class="row g-4">
 
-            <div class="col-md-4">
-                <div class="feature-card text-center">
+            <div class="col-lg-4">
 
-                    <div class="feature-icon">🌱</div>
+                <div class="feature-card">
 
-                    <h4 class="mt-3">
-                        Adopt Plants
-                    </h4>
+                    <div class="feature-icon">
+                        <i class="bi bi-flower1"></i>
+                    </div>
 
-                    <p class="text-muted">
-                        Explore different plant species and
-                        adopt a plant that you love.
+                    <h4>Adopt Plants</h4>
+
+                    <p>
+                        Explore different plant species and choose
+                        a plant that matches your interests.
                     </p>
 
+                    <a href="/plants" class="text-success fw-bold">
+                        Explore Plants →
+                    </a>
+
                 </div>
+
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card text-center">
+            <div class="col-lg-4">
 
-                    <div class="feature-icon">📈</div>
+                <div class="feature-card">
 
-                    <h4 class="mt-3">
-                        Track Growth
-                    </h4>
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
 
-                    <p class="text-muted">
+                    <h4>Track Growth</h4>
+
+                    <p>
                         Monitor your adopted plant's height,
-                        growth history and photographs.
+                        growth history, and progress.
                     </p>
 
+                    <a href="/login" class="text-success fw-bold">
+                        Track Progress →
+                    </a>
+
                 </div>
+
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card text-center">
+            <div class="col-lg-4">
 
-                    <div class="feature-icon">🌍</div>
+                <div class="feature-card">
 
-                    <h4 class="mt-3">
-                        Go Green
-                    </h4>
+                    <div class="feature-icon">
+                        <i class="bi bi-globe-americas"></i>
+                    </div>
 
-                    <p class="text-muted">
-                        Encourage environmental awareness
-                        and contribute to a greener future.
+                    <h4>Go Green</h4>
+
+                    <p>
+                        Promote environmental awareness and
+                        contribute to a greener future.
                     </p>
 
+                    <a href="/register" class="text-success fw-bold">
+                        Get Involved →
+                    </a>
+
                 </div>
+
             </div>
 
         </div>
@@ -222,32 +897,219 @@
 
 </section>
 
-<section class="py-5 bg-white">
+<section class="mission">
 
-    <div class="container text-center">
+    <div class="container">
 
-        <h2 class="fw-bold text-success">
-            Our Mission
-        </h2>
+        <div class="row align-items-center g-5">
 
-        <p class="lead mt-3 mx-auto" style="max-width: 800px;">
-            Green Planet connects people with plants through
-            digital adoption and growth monitoring. Our goal is
-            to make plant adoption meaningful, transparent,
-            and easy to manage.
-        </p>
+            <div class="col-lg-7">
+
+                <div class="section-label text-white">
+                    Our Mission
+                </div>
+
+                <h2 class="mt-2">
+                    Technology Meets Nature.
+                </h2>
+
+                <p class="mt-4">
+                    Green Planet connects people with plants through
+                    digital adoption and growth monitoring. Our goal is
+                    to make plant adoption meaningful, transparent,
+                    and easy to manage.
+                </p>
+
+                <a href="/register"
+                   class="btn btn-light rounded-pill px-4 py-3 mt-3 fw-bold">
+                    Become a Plant Adopter
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="mission-card">
+
+                    <i class="bi bi-tree-fill"></i>
+
+                    <h4 class="mt-4">
+                        One Plant at a Time
+                    </h4>
+
+                    <p class="mt-3 mb-0">
+                        Every adopted plant represents a small step
+                        toward a healthier and greener environment.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
 </section>
 
-<footer class="text-center">
+<section class="cta">
 
-    <p class="mb-0">
-        © 2026 Green Planet | Smart Plant Adoption & Growth Management
-    </p>
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="section-label">
+                Start Today
+            </div>
+
+            <h2 class="mt-2">
+                Ready to Grow Something?
+            </h2>
+
+            <p>
+                Join Green Planet and start your plant adoption journey.
+                Discover plants, nurture them, and watch them grow.
+            </p>
+
+            <a href="/register" class="btn-green">
+                Create Your Account
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+
+                <div class="footer-brand">
+                    🌿 Green Planet
+                </div>
+
+                <p class="footer-text">
+                    A smart plant adoption and growth management
+                    platform connecting people with nature.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="#" class="social">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" class="social">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" class="social">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+                    <a href="#" class="social">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-2">
+
+                <div class="footer-title">
+                    Platform
+                </div>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="/">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="/plants">Plants</a>
+                    </li>
+
+                    <li>
+                        <a href="/login">Login</a>
+                    </li>
+
+                    <li>
+                        <a href="/register">Register</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-6 col-lg-2">
+
+                <div class="footer-title">
+                    Features
+                </div>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="/plants">Plant Adoption</a>
+                    </li>
+
+                    <li>
+                        <a href="/login">Growth Tracking</a>
+                    </li>
+
+                    <li>
+                        <a href="/register">Community</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="footer-title">
+                    Go Green 🌱
+                </div>
+
+                <p class="footer-text">
+                    Small actions today can create a greener
+                    tomorrow for everyone.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Green Planet. All Rights Reserved.
+        </div>
+
+    </div>
 
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+
+        if (window.scrollY > 40) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+</script>
 
 </body>
 </html>

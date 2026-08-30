@@ -6,102 +6,707 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Explore Plants - Green Planet</title>
+    <title>Explore Plants | Green Planet</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background: #f5faf5;
-            font-family: Arial, sans-serif;
+            background: #f7faf8;
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
         }
 
         .navbar {
-            background: #14532d;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 14px 0;
+            background: rgba(8, 44, 26, 0.97);
+            backdrop-filter: blur(15px);
+            transition: 0.3s ease;
         }
 
-        .navbar-brand,
-        .nav-link {
+        .navbar.scrolled {
+            padding: 9px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
             color: white !important;
+            font-size: 21px;
+            font-weight: 800;
         }
 
-        .page-header {
-            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
-            padding: 70px 0;
+        .logo-box {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            background: #22c55e;
+            border-radius: 11px;
         }
 
-        .page-header h1 {
-            color: #14532d;
+        .nav-link {
+            color: #d1fae5 !important;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 14px !important;
+            border-radius: 9px;
+            transition: 0.25s ease;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link.active {
+            color: white !important;
+            background: rgba(34, 197, 94, 0.18);
+        }
+
+        .nav-action {
+            margin-left: 8px;
+            padding: 9px 18px !important;
+            background: white;
+            color: #14532d !important;
+            border-radius: 22px;
             font-weight: 700;
         }
 
-        .plant-card {
+        .nav-action:hover {
+            background: #dcfce7;
+            color: #14532d !important;
+        }
+
+        .navbar-toggler {
             border: none;
-            border-radius: 18px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        .page-header {
+            position: relative;
+            margin-top: 66px;
+            padding: 65px 0 60px;
+            overflow: hidden;
+            background:
+                    radial-gradient(circle at 15% 30%, rgba(134, 239, 172, 0.4), transparent 28%),
+                    radial-gradient(circle at 85% 70%, rgba(187, 247, 208, 0.4), transparent 28%),
+                    linear-gradient(135deg, #ecfdf5, #f0fdf4, #ffffff);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 0.7s ease;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .page-header h1 {
+            margin-top: 14px;
+            color: #14532d;
+            font-size: clamp(34px, 4vw, 48px);
+            font-weight: 800;
+        }
+
+        .page-header h1 span {
+            color: #16a34a;
+        }
+
+        .page-header p {
+            max-width: 600px;
+            margin: 10px auto 0;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 32px;
+            opacity: 0.35;
+            animation: leafFloat 5s ease-in-out infinite;
+        }
+
+        .leaf-one {
+            left: 9%;
+            top: 25%;
+        }
+
+        .leaf-two {
+            right: 10%;
+            top: 20%;
+            animation-delay: 1s;
+        }
+
+        .leaf-three {
+            left: 18%;
+            bottom: 12%;
+            animation-delay: 2s;
+        }
+
+        .plants-section {
+            padding: 55px 0 75px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-label {
+            color: #16a34a;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .section-title {
+            margin-top: 5px;
+            color: #14532d;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .section-text {
+            margin-top: 5px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .tools-box {
+            padding: 16px;
+            margin-bottom: 30px;
+            background: white;
+            border: 1px solid #e6efe8;
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(15, 23, 42, 0.045);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #16a34a;
+            z-index: 5;
+            font-size: 14px;
+        }
+
+        .search-input {
+            height: 45px;
+            padding-left: 40px;
+            border: 1px solid #dbe4de;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .search-input:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .sort-select {
+            height: 45px;
+            border: 1px solid #dbe4de;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #374151;
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .result-count {
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .result-count strong {
+            color: #15803d;
+        }
+
+        .plant-card-wrapper {
+            display: block;
+            animation: cardEntrance 0.5s ease both;
+        }
+
+        .plant-card {
+            height: 100%;
             overflow: hidden;
             background: white;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
-            transition: 0.3s;
+            border: 1px solid #e8eee9;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.045);
+            transition: 0.3s ease;
         }
 
         .plant-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
+            border-color: #bbf7d0;
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.09);
         }
 
         .plant-image {
-            height: 220px;
+            position: relative;
             width: 100%;
-            background: #dcfce7;
+            height: 155px;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
         }
 
         .plant-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .plant-card:hover .plant-image img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    to top,
+                    rgba(0, 0, 0, 0.12),
+                    transparent 55%
+            );
+        }
+
+        .plant-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 9px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #166534;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            backdrop-filter: blur(5px);
         }
 
         .fallback-image {
-            font-size: 90px;
+            font-size: 65px;
+            animation: plantFloat 4s ease-in-out infinite;
         }
 
         .plant-card .card-body {
-            padding: 25px;
+            padding: 14px;
+        }
+
+        .plant-name {
+            margin: 0;
+            color: #14532d;
+            font-size: 16px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .scientific-name {
-            color: #6b7280;
+            margin: 3px 0 0;
+            color: #94a3b8;
+            font-size: 10px;
             font-style: italic;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .plant-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 9px 0;
+            border-top: 1px solid #f0f3f1;
+            border-bottom: 1px solid #f0f3f1;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #64748b;
+            font-size: 9px;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .info-icon {
+            color: #16a34a;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .plant-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .price-label {
+            color: #94a3b8;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
 
         .price {
+            margin-top: 1px;
             color: #15803d;
-            font-size: 22px;
-            font-weight: bold;
+            font-size: 17px;
+            font-weight: 800;
         }
 
-        .btn-green {
+        .btn-details {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 10px;
             background: #15803d;
             color: white;
-            border-radius: 25px;
-            padding: 10px 20px;
+            border-radius: 18px;
+            font-size: 9px;
+            font-weight: 700;
+            transition: 0.25s;
+            white-space: nowrap;
         }
 
-        .btn-green:hover {
+        .btn-details:hover {
             background: #166534;
             color: white;
+            transform: translateX(2px);
+        }
+
+        .no-results {
+            display: none;
+            padding: 55px 20px;
+            background: white;
+            border: 1px solid #e8eee9;
+            border-radius: 16px;
+        }
+
+        .no-results-icon {
+            width: 65px;
+            height: 65px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 18px;
+            font-size: 28px;
+        }
+
+        .no-results h4 {
+            margin-top: 17px;
+            color: #14532d;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .no-results p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .empty-state {
+            padding: 55px 20px;
+            background: white;
+            border: 1px solid #e8eee9;
+            border-radius: 16px;
+        }
+
+        .pagination-wrapper {
+            margin-top: 45px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pagination {
+            gap: 5px;
+        }
+
+        .page-item .page-link {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5ebe7;
+            border-radius: 9px;
+            color: #166534;
+            background: white;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: none;
+        }
+
+        .page-item .page-link:hover {
+            background: #dcfce7;
+            color: #14532d;
+            border-color: #bbf7d0;
+        }
+
+        .page-item.active .page-link {
+            background: #15803d;
+            color: white;
+            border-color: #15803d;
+        }
+
+        .page-item.disabled .page-link {
+            color: #cbd5e1;
+            background: #f8fafc;
+            cursor: not-allowed;
         }
 
         footer {
-            background: #14532d;
+            padding: 55px 0 22px;
+            background: #082c1a;
             color: white;
-            padding: 25px;
-            margin-top: 60px;
+        }
+
+        .footer-brand {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .footer-text {
+            max-width: 330px;
+            margin-top: 12px;
+            color: #bbf7d0;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-title {
+            margin-bottom: 16px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 9px;
+        }
+
+        .footer-links a {
+            color: #bbf7d0;
+            font-size: 12px;
+            transition: 0.25s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 4px;
+        }
+
+        .social {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border-radius: 10px;
+            transition: 0.25s;
+        }
+
+        .social:hover {
+            background: #22c55e;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #86efac;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes cardEntrance {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes leafFloat {
+
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(8deg);
+            }
+
+        }
+
+        @keyframes plantFloat {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+        }
+
+        @media (max-width: 991px) {
+
+            .navbar-collapse {
+                margin-top: 12px;
+                padding: 15px;
+                background: #0b3d24;
+                border-radius: 13px;
+            }
+
+            .nav-action {
+                display: inline-block;
+                margin-left: 0;
+                margin-top: 5px;
+            }
+
+            .plant-image {
+                height: 165px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .navbar-brand {
+                font-size: 18px;
+            }
+
+            .logo-box {
+                width: 34px;
+                height: 34px;
+            }
+
+            .page-header {
+                padding: 60px 0 55px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .page-header p {
+                font-size: 13px;
+            }
+
+            .plants-section {
+                padding: 45px 0 60px;
+            }
+
+            .section-title {
+                font-size: 25px;
+            }
+
+            .plant-image {
+                height: 155px;
+            }
+
         }
 
     </style>
@@ -110,50 +715,88 @@
 
 <body>
 
+
 <nav class="navbar navbar-expand-lg">
 
     <div class="container">
 
-        <a class="navbar-brand fw-bold fs-4"
-           href="/">
-            🌿 Green Planet
+        <a class="navbar-brand" href="/">
+            <span class="logo-box">🌿</span>
+            Green Planet
         </a>
 
-        <div>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
 
-            <a class="nav-link d-inline-block me-3"
-               href="/">
-                Home
-            </a>
+            <span class="navbar-toggler-icon"></span>
 
-            <a class="nav-link d-inline-block me-3"
-               href="/plants">
-                Plants
-            </a>
+        </button>
 
-            <a class="nav-link d-inline-block me-3"
-               href="/user/dashboard"
-               th:if="${session.user != null}">
-                Dashboard
-            </a>
+        <div class="collapse navbar-collapse" id="menu">
 
-            <a class="nav-link d-inline-block me-3"
-               href="/login"
-               th:if="${session.user == null}">
-                Login
-            </a>
+            <ul class="navbar-nav ms-auto">
 
-            <a class="btn btn-light rounded-pill px-4"
-               href="/register"
-               th:if="${session.user == null}">
-                Register
-            </a>
+                <li class="nav-item">
 
-            <a class="btn btn-light rounded-pill px-4"
-               href="/logout"
-               th:if="${session.user != null}">
-                Logout
-            </a>
+                    <a class="nav-link" href="/">
+                        <i class="bi bi-house me-1"></i>
+                        Home
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link active" href="/plants">
+                        <i class="bi bi-flower1 me-1"></i>
+                        Plants
+                    </a>
+
+                </li>
+
+                <li class="nav-item"
+                    th:if="${session.user != null}">
+
+                    <a class="nav-link" href="/user/dashboard">
+                        <i class="bi bi-grid me-1"></i>
+                        Dashboard
+                    </a>
+
+                </li>
+
+                <li class="nav-item"
+                    th:if="${session.user == null}">
+
+                    <a class="nav-link" href="/login">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        Login
+                    </a>
+
+                </li>
+
+                <li class="nav-item"
+                    th:if="${session.user == null}">
+
+                    <a class="nav-link nav-action" href="/register">
+                        Register
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+
+                </li>
+
+                <li class="nav-item"
+                    th:if="${session.user != null}">
+
+                    <a class="nav-link nav-action" href="/logout">
+                        Logout
+                        <i class="bi bi-box-arrow-right ms-1"></i>
+                    </a>
+
+                </li>
+
+            </ul>
 
         </div>
 
@@ -161,126 +804,881 @@
 
 </nav>
 
-<section class="page-header text-center">
 
-    <div class="container">
+<section class="page-header">
+
+    <div class="floating-leaf leaf-one">🍃</div>
+
+    <div class="floating-leaf leaf-two">🌿</div>
+
+    <div class="floating-leaf leaf-three">🍀</div>
+
+
+    <div class="container text-center header-content">
+
+        <div class="header-badge">
+            <i class="bi bi-flower1"></i>
+            PLANT COLLECTION
+        </div>
 
         <h1>
-            Explore Our Plants 🌱
+            Explore Our <span>Plants</span>
         </h1>
 
-        <p class="lead text-muted">
-            Discover plants and choose one to adopt.
+        <p>
+            Discover beautiful plants available for adoption
+            and choose the perfect one for your journey.
         </p>
 
     </div>
 
 </section>
 
-<section class="py-5">
+
+<section class="plants-section">
 
     <div class="container">
 
-        <div class="row g-4">
 
-            <div class="col-md-4"
-                 th:each="plant : ${plants}">
+        <div class="section-heading">
+
+            <div class="section-label">
+                Available Plants
+            </div>
+
+            <h2 class="section-title">
+                Find Your Perfect Plant
+            </h2>
+
+            <p class="section-text">
+                Search, sort and explore our plant collection.
+            </p>
+
+        </div>
+
+
+        <div class="tools-box">
+
+            <div class="row g-2">
+
+                <div class="col-lg-8">
+
+                    <div class="search-box">
+
+                        <i class="bi bi-search search-icon"></i>
+
+                        <input type="text"
+                               id="searchInput"
+                               class="form-control search-input"
+                               placeholder="Search plants, location or scientific name...">
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4">
+
+                    <select id="sortSelect"
+                            class="form-select sort-select">
+
+                        <option value="default">
+                            Sort Plants
+                        </option>
+
+                        <option value="nameAsc">
+                            Name: A → Z
+                        </option>
+
+                        <option value="nameDesc">
+                            Name: Z → A
+                        </option>
+
+                        <option value="priceLow">
+                            Price: Low → High
+                        </option>
+
+                        <option value="priceHigh">
+                            Price: High → Low
+                        </option>
+
+                        <option value="ageLow">
+                            Age: Low → High
+                        </option>
+
+                        <option value="ageHigh">
+                            Age: High → Low
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-count">
+
+                <i class="bi bi-grid-3x3-gap me-1"></i>
+
+                <strong id="resultCount">0</strong>
+                plants available
+
+            </div>
+
+        </div>
+
+
+        <div class="row g-3"
+             id="plantContainer">
+
+
+            <div class="col-6 col-md-4 col-lg-3 plant-card-wrapper"
+                 th:each="plant : ${plants}"
+                 th:attr="data-name=${plant.name},
+                          data-scientific=${plant.scientificName},
+                          data-location=${plant.location},
+                          data-price=${plant.adoptionAmount},
+                          data-age=${plant.age}">
+
 
                 <div class="plant-card">
 
-                    <!-- Plant Image -->
 
                     <div class="plant-image">
+
 
                         <img th:if="${plant.image != null and !plant.image.isEmpty()}"
                              th:src="@{'/uploads/' + ${plant.image}}"
                              th:alt="${plant.name}">
+
 
                         <div class="fallback-image"
                              th:if="${plant.image == null or plant.image.isEmpty()}">
                             🌳
                         </div>
 
+
+                        <div class="image-overlay"></div>
+
+
+                        <div class="plant-badge">
+                            🌱 Available
+                        </div>
+
+
                     </div>
+
 
                     <div class="card-body">
 
-                        <h3 th:text="${plant.name}">
+
+                        <h3 class="plant-name"
+                            th:text="${plant.name}">
                             Neem
                         </h3>
+
 
                         <p class="scientific-name"
                            th:text="${plant.scientificName}">
                             Azadirachta indica
                         </p>
 
-                        <p class="text-muted mb-2">
 
-                            📍
+                        <div class="plant-info">
 
-                            <span th:text="${plant.location}">
-                                Chennai
-                            </span>
 
-                        </p>
+                            <div class="info-item">
 
-                        <p class="text-muted">
+                                <i class="bi bi-geo-alt-fill info-icon"></i>
 
-                            🌱 Age:
-
-                            <span th:text="${plant.age}">
-                                2 Years
-                            </span>
-
-                        </p>
-
-                        <div class="d-flex justify-content-between align-items-center mt-4">
-
-                            <span class="price">
-
-                                ₹<span th:text="${plant.adoptionAmount}">
-                                    500
+                                <span th:text="${plant.location}">
+                                    Chennai
                                 </span>
 
-                            </span>
+                            </div>
 
-                            <a th:href="@{/plants/{id}(id=${plant.id})}"
-                               class="btn btn-green">
 
-                                View Details
+                            <div class="info-item">
 
-                            </a>
+                                <i class="bi bi-calendar3 info-icon"></i>
+
+                                <span th:text="${plant.age}">
+                                    2 Years
+                                </span>
+
+                            </div>
+
 
                         </div>
 
+
+                        <div class="plant-footer">
+
+
+                            <div>
+
+                                <div class="price-label">
+                                    ADOPTION AMOUNT
+                                </div>
+
+                                <div class="price">
+
+                                    ₹<span th:text="${plant.adoptionAmount}">
+                                        500
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <a th:href="@{/plants/{id}(id=${plant.id})}"
+                               class="btn-details">
+
+                                View Details
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+
+                        </div>
+
+
                     </div>
+
 
                 </div>
 
+
             </div>
 
+
         </div>
 
-        <div class="text-center py-5"
-             th:if="${#lists.isEmpty(plants)}">
 
-            <h4 class="text-muted">
-                No plants available at the moment.
+        <div id="noResults"
+             class="no-results text-center mt-4">
+
+
+            <div class="no-results-icon">
+
+                <i class="bi bi-search"></i>
+
+            </div>
+
+
+            <h4>
+                No Plants Found
             </h4>
 
+
+            <p>
+                Try another plant name, location or scientific name.
+            </p>
+
+
         </div>
+
+
+        <div class="pagination-wrapper">
+
+            <nav>
+
+                <ul class="pagination"
+                    id="pagination">
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+
+        <div class="empty-state text-center"
+             th:if="${#lists.isEmpty(plants)}">
+
+
+            <div class="no-results-icon">
+
+                <i class="bi bi-flower1"></i>
+
+            </div>
+
+
+            <h4>
+                No Plants Available
+            </h4>
+
+
+            <p>
+                There are no plants available for adoption at the moment.
+            </p>
+
+
+            <a href="/" class="btn-details mt-3">
+
+                Back to Home
+
+                <i class="bi bi-house"></i>
+
+            </a>
+
+
+        </div>
+
 
     </div>
 
 </section>
 
-<footer class="text-center">
 
-    <p class="mb-0">
-        © 2026 Green Planet | Smart Plant Adoption & Growth Management
-    </p>
+<footer>
+
+
+    <div class="container">
+
+
+        <div class="row g-4">
+
+
+            <div class="col-lg-5">
+
+
+                <div class="footer-brand">
+                    🌿 Green Planet
+                </div>
+
+
+                <p class="footer-text">
+                    A smart plant adoption and growth management
+                    platform connecting people with nature.
+                </p>
+
+
+                <div class="mt-3">
+
+
+                    <a href="#" class="social">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+
+                    <a href="#" class="social">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+
+                    <a href="#" class="social">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+
+                    <a href="#" class="social">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+            <div class="col-6 col-lg-2">
+
+
+                <div class="footer-title">
+                    Platform
+                </div>
+
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="/">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="/plants">Plants</a>
+                    </li>
+
+                    <li>
+                        <a href="/login">Login</a>
+                    </li>
+
+                    <li>
+                        <a href="/register">Register</a>
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <div class="col-6 col-lg-2">
+
+
+                <div class="footer-title">
+                    Features
+                </div>
+
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="/plants">
+                            Plant Adoption
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/user/dashboard">
+                            Growth Tracking
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/register">
+                            Get Started
+                        </a>
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+
+            <div class="col-lg-3">
+
+
+                <div class="footer-title">
+                    Go Green 🌱
+                </div>
+
+
+                <p class="footer-text">
+                    Small actions today can create a greener
+                    tomorrow for everyone.
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 Green Planet.
+            All Rights Reserved.
+
+        </div>
+
+
+    </div>
+
 
 </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const sortSelect =
+        document.getElementById("sortSelect");
+
+    const resultCount =
+        document.getElementById("resultCount");
+
+    const pagination =
+        document.getElementById("pagination");
+
+    const noResults =
+        document.getElementById("noResults");
+
+    const plantCards =
+        Array.from(
+            document.querySelectorAll(".plant-card-wrapper")
+        );
+
+
+    let filteredPlants =
+        [...plantCards];
+
+
+    let currentPage = 1;
+
+
+    const plantsPerPage = 8;
+
+
+    function searchPlants() {
+
+        const searchText =
+            searchInput.value.toLowerCase().trim();
+
+
+        filteredPlants =
+            plantCards.filter(function(card) {
+
+                const name =
+                    card.dataset.name?.toLowerCase() || "";
+
+
+                const scientific =
+                    card.dataset.scientific?.toLowerCase() || "";
+
+
+                const location =
+                    card.dataset.location?.toLowerCase() || "";
+
+
+                return name.includes(searchText) ||
+                    scientific.includes(searchText) ||
+                    location.includes(searchText);
+
+            });
+
+
+        currentPage = 1;
+
+        sortPlants();
+
+    }
+
+
+    function sortPlants() {
+
+        const sortValue =
+            sortSelect.value;
+
+
+        filteredPlants.sort(function(a, b) {
+
+            const nameA =
+                a.dataset.name?.toLowerCase() || "";
+
+
+            const nameB =
+                b.dataset.name?.toLowerCase() || "";
+
+
+            const priceA =
+                parseFloat(a.dataset.price) || 0;
+
+
+            const priceB =
+                parseFloat(b.dataset.price) || 0;
+
+
+            const ageA =
+                parseFloat(a.dataset.age) || 0;
+
+
+            const ageB =
+                parseFloat(b.dataset.age) || 0;
+
+
+            if (sortValue === "nameAsc") {
+                return nameA.localeCompare(nameB);
+            }
+
+
+            if (sortValue === "nameDesc") {
+                return nameB.localeCompare(nameA);
+            }
+
+
+            if (sortValue === "priceLow") {
+                return priceA - priceB;
+            }
+
+
+            if (sortValue === "priceHigh") {
+                return priceB - priceA;
+            }
+
+
+            if (sortValue === "ageLow") {
+                return ageA - ageB;
+            }
+
+
+            if (sortValue === "ageHigh") {
+                return ageB - ageA;
+            }
+
+
+            return 0;
+
+        });
+
+
+        displayPlants();
+
+    }
+
+
+    function displayPlants() {
+
+
+        plantCards.forEach(function(card) {
+
+            card.style.display = "none";
+
+        });
+
+
+        if (filteredPlants.length === 0) {
+
+            noResults.style.display = "block";
+
+            resultCount.textContent = "0";
+
+            pagination.innerHTML = "";
+
+            return;
+
+        }
+
+
+        noResults.style.display = "none";
+
+
+        const totalPages =
+            Math.ceil(
+                filteredPlants.length / plantsPerPage
+            );
+
+
+        if (currentPage > totalPages) {
+
+            currentPage = totalPages;
+
+        }
+
+
+        const start =
+            (currentPage - 1) * plantsPerPage;
+
+
+        const end =
+            start + plantsPerPage;
+
+
+        const visiblePlants =
+            filteredPlants.slice(start, end);
+
+
+        visiblePlants.forEach(function(card) {
+
+            card.style.display = "block";
+
+        });
+
+
+        resultCount.textContent =
+            filteredPlants.length;
+
+
+        createPagination(totalPages);
+
+    }
+
+
+    function createPagination(totalPages) {
+
+
+        pagination.innerHTML = "";
+
+
+        if (totalPages <= 1) {
+
+            return;
+
+        }
+
+
+        const previous =
+            document.createElement("li");
+
+
+        previous.className =
+            "page-item " +
+            (currentPage === 1 ? "disabled" : "");
+
+
+        previous.innerHTML =
+            '<button class="page-link">' +
+            '<i class="bi bi-chevron-left"></i>' +
+            '</button>';
+
+
+        previous.onclick = function() {
+
+
+            if (currentPage > 1) {
+
+                currentPage--;
+
+                displayPlants();
+
+                scrollToPlants();
+
+            }
+
+
+        };
+
+
+        pagination.appendChild(previous);
+
+
+        for (
+            let i = 1;
+            i <= totalPages;
+            i++
+        ) {
+
+
+            const page =
+                document.createElement("li");
+
+
+            page.className =
+                "page-item " +
+                (i === currentPage ? "active" : "");
+
+
+            page.innerHTML =
+                '<button class="page-link">' +
+                i +
+                '</button>';
+
+
+            page.onclick = function() {
+
+
+                currentPage = i;
+
+                displayPlants();
+
+                scrollToPlants();
+
+            };
+
+
+            pagination.appendChild(page);
+
+        }
+
+
+        const next =
+            document.createElement("li");
+
+
+        next.className =
+            "page-item " +
+            (currentPage === totalPages ? "disabled" : "");
+
+
+        next.innerHTML =
+            '<button class="page-link">' +
+            '<i class="bi bi-chevron-right"></i>' +
+            '</button>';
+
+
+        next.onclick = function() {
+
+
+            if (currentPage < totalPages) {
+
+                currentPage++;
+
+                displayPlants();
+
+                scrollToPlants();
+
+            }
+
+
+        };
+
+
+        pagination.appendChild(next);
+
+    }
+
+
+    function scrollToPlants() {
+
+
+        window.scrollTo({
+
+            top:
+                document.querySelector(".plants-section").offsetTop - 80,
+
+            behavior: "smooth"
+
+        });
+
+    }
+
+
+    searchInput.addEventListener(
+        "input",
+        searchPlants
+    );
+
+
+    sortSelect.addEventListener(
+        "change",
+        function() {
+
+            currentPage = 1;
+
+            sortPlants();
+
+        }
+    );
+
+
+    window.addEventListener(
+        "scroll",
+        function() {
+
+            const navbar =
+                document.querySelector(".navbar");
+
+
+            if (window.scrollY > 40) {
+
+                navbar.classList.add("scrolled");
+
+            } else {
+
+                navbar.classList.remove("scrolled");
+
+            }
+
+        }
+    );
+
+
+    displayPlants();
+
+</script>
+
 
 </body>
 

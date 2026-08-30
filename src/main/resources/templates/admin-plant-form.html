@@ -6,61 +6,483 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Plant Form - Green Planet</title>
+    <title>Plant Form | Green Planet</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
     <style>
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #f4f7f5;
-            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f7f6;
+            font-family: 'Inter', sans-serif;
+            color: #334155;
         }
 
-        .navbar {
-            background: #14532d;
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 235px;
+            height: 100vh;
+            padding: 22px 14px;
+            background: #082c1a;
+            z-index: 1000;
+            overflow-y: auto;
         }
 
-        .navbar-brand,
-        .nav-link {
-            color: white !important;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px 25px;
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #22c55e;
+            border-radius: 10px;
+        }
+
+        .menu-label {
+            margin: 12px 10px 8px;
+            color: #6ee7a0;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 4px;
+            padding: 10px 12px;
+            color: #bbf7d0;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+        .sidebar a i {
+            width: 18px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(34,197,94,0.12);
+            transform: translateX(3px);
+        }
+
+        .sidebar a.active {
+            color: white;
+            background: #15803d;
+            box-shadow: 0 5px 15px rgba(21,128,61,0.2);
+        }
+
+        .sidebar .logout {
+            margin-top: 22px;
+            color: #fecaca;
+        }
+
+        .sidebar .logout:hover {
+            background: rgba(239,68,68,0.12);
+            color: #fee2e2;
+        }
+
+        .main {
+            margin-left: 235px;
+            min-height: 100vh;
+            padding: 24px 28px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            animation: fadeDown 0.5s ease;
+        }
+
+        .top-title {
+            color: #14532d;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .top-subtitle {
+            margin-top: 4px;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: white;
+            border: 1px solid #dfe7e2;
+            border-radius: 20px;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .back-btn:hover {
+            color: #15803d;
+            border-color: #86efac;
+            transform: translateY(-2px);
         }
 
         .form-card {
             background: white;
-            border-radius: 18px;
-            padding: 35px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5ebe7;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(15,23,42,0.04);
+            overflow: hidden;
+            animation: fadeUp 0.6s ease;
         }
 
-        .btn-green {
-            background: #15803d;
-            color: white;
-            border: none;
+        .form-header {
+            padding: 20px 23px;
+            border-bottom: 1px solid #edf2ef;
+            background: linear-gradient(
+                    135deg,
+                    #f0fdf4,
+                    #ffffff
+            );
+        }
+
+        .form-title {
+            color: #14532d;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .form-description {
+            margin-top: 4px;
+            color: #94a3b8;
+            font-size: 9px;
+        }
+
+        .form-body {
+            padding: 23px;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 15px;
+            color: #14532d;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .section-label i {
+            color: #16a34a;
+        }
+
+        .form-label {
+            margin-bottom: 6px;
+            color: #475569;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 37px;
+            border: 1px solid #dfe7e2;
             border-radius: 8px;
-            padding: 11px 25px;
+            color: #334155;
+            font-size: 10px;
+            box-shadow: none;
         }
 
-        .btn-green:hover {
-            background: #166534;
-            color: white;
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #86efac;
+            box-shadow: 0 0 0 3px rgba(134,239,172,0.15);
+        }
+
+        textarea.form-control {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-control::placeholder {
+            color: #c0c8d0;
+        }
+
+        .input-group-text {
+            background: #f8faf9;
+            border-color: #dfe7e2;
+            color: #15803d;
+            font-size: 11px;
+        }
+
+        .image-section {
+            height: 100%;
+            padding: 18px;
+            background: #f8fcf9;
+            border: 1px solid #e5ebe7;
+            border-radius: 12px;
+        }
+
+        .image-title {
+            color: #14532d;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .image-subtitle {
+            margin-top: 3px;
+            color: #94a3b8;
+            font-size: 8px;
+        }
+
+        .current-image-box {
+            margin-top: 15px;
+            text-align: center;
         }
 
         .current-image {
-            width: 180px;
-            height: 130px;
+            width: 100%;
+            height: 180px;
             object-fit: cover;
-            border-radius: 12px;
-            border: 1px solid #ddd;
+            border-radius: 10px;
+            border: 1px solid #dfe7e2;
+            background: #dcfce7;
         }
 
-        .image-preview-box {
-            background: #f0fdf4;
-            border: 2px dashed #86efac;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
+        .no-image {
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #dcfce7;
+            border-radius: 10px;
+            color: #15803d;
+        }
+
+        .no-image i {
+            font-size: 35px;
+        }
+
+        .no-image span {
+            margin-top: 6px;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .file-input {
+            margin-top: 14px;
+        }
+
+        .file-input input {
+            height: 38px;
+            padding: 8px;
+            font-size: 9px;
+        }
+
+        .help-text {
+            margin-top: 6px;
+            color: #94a3b8;
+            font-size: 8px;
+            line-height: 1.5;
+        }
+
+        .status-box {
+            padding: 13px;
+            background: #f8faf9;
+            border: 1px solid #e5ebe7;
+            border-radius: 10px;
+        }
+
+        .status-option {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .status-option i {
+            color: #16a34a;
+            font-size: 13px;
+        }
+
+        .status-option span {
+            color: #475569;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #edf2ef;
+        }
+
+        .save-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .save-btn:hover {
+            background: #166534;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(21,128,61,0.18);
+        }
+
+        .cancel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: white;
+            color: #64748b;
+            border: 1px solid #dfe7e2;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .cancel-btn:hover {
+            color: #334155;
+            background: #f8faf9;
+        }
+
+        @keyframes fadeDown {
+
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @media (max-width: 991px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 15px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 8px 0 25px;
+            }
+
+            .brand-text,
+            .menu-label,
+            .sidebar a span {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 11px;
+            }
+
+            .sidebar a i {
+                width: auto;
+                font-size: 16px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .main {
+                padding: 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .top-title {
+                font-size: 18px;
+            }
+
+            .form-body {
+                padding: 17px;
+            }
+
+            .form-header {
+                padding: 17px;
+            }
+
+            .image-section {
+                margin-top: 5px;
+            }
+
         }
 
     </style>
@@ -69,258 +491,645 @@
 
 <body>
 
-<nav class="navbar navbar-expand-lg">
 
-    <div class="container">
+<div class="sidebar">
 
-        <a class="navbar-brand fw-bold fs-4"
-           href="/admin/dashboard">
-            🌿 Green Planet Admin
-        </a>
 
-        <div>
+    <div class="brand">
 
-            <a class="nav-link d-inline-block me-4"
-               href="/admin/dashboard">
-                Dashboard
-            </a>
-
-            <a class="nav-link d-inline-block me-4"
-               href="/admin/plants">
-                Plants
-            </a>
-
-            <a class="btn btn-light rounded-pill px-4"
-               href="/logout">
-                Logout
-            </a>
-
+        <div class="brand-icon">
+            🌿
         </div>
+
+        <span class="brand-text">
+            Green Planet
+        </span>
 
     </div>
 
-</nav>
 
-<div class="container py-5">
+    <div class="menu-label">
+        Main Menu
+    </div>
 
-    <div class="row justify-content-center">
 
-        <div class="col-lg-8">
+    <a href="/admin/dashboard">
 
-            <div class="form-card">
+        <i class="bi bi-grid-1x2-fill"></i>
 
-                <h2 class="text-success fw-bold mb-4"
-                    th:text="${plant.id == null ? 'Add New Plant' : 'Edit Plant'}">
+        <span>
+            Dashboard
+        </span>
 
-                    Add New Plant
+    </a>
 
-                </h2>
 
-                <form action="/admin/plants/save"
-                      method="post"
-                      enctype="multipart/form-data"
-                      th:object="${plant}">
+    <a href="/admin/plants"
+       class="active">
 
-                    <input type="hidden"
-                           th:field="*{id}">
+        <i class="bi bi-flower1"></i>
 
-                    <div class="row g-3">
+        <span>
+            Plants
+        </span>
 
-                        <div class="col-md-6">
+    </a>
 
-                            <label class="form-label">
-                                Plant Name
-                            </label>
 
-                            <input type="text"
-                                   class="form-control"
-                                   th:field="*{name}"
-                                   placeholder="Enter plant name"
-                                   required>
+    <a href="/admin/users">
 
-                        </div>
+        <i class="bi bi-people-fill"></i>
 
-                        <div class="col-md-6">
+        <span>
+            Users
+        </span>
 
-                            <label class="form-label">
-                                Scientific Name
-                            </label>
+    </a>
 
-                            <input type="text"
-                                   class="form-control"
-                                   th:field="*{scientificName}"
-                                   placeholder="Enter scientific name"
-                                   required>
 
-                        </div>
+    <a href="/admin/adoptions">
 
-                        <div class="col-md-6">
+        <i class="bi bi-tree-fill"></i>
 
-                            <label class="form-label">
-                                Location
-                            </label>
+        <span>
+            Adoptions
+        </span>
 
-                            <input type="text"
-                                   class="form-control"
-                                   th:field="*{location}"
-                                   placeholder="Enter location"
-                                   required>
+    </a>
 
-                        </div>
 
-                        <div class="col-md-6">
+    <a href="/admin/growth">
 
-                            <label class="form-label">
-                                Age
-                            </label>
+        <i class="bi bi-graph-up-arrow"></i>
 
-                            <input type="text"
-                                   class="form-control"
-                                   th:field="*{age}"
-                                   placeholder="Example: 2 Years"
-                                   required>
+        <span>
+            Growth Updates
+        </span>
 
-                        </div>
+    </a>
 
-                        <div class="col-md-6">
 
-                            <label class="form-label">
-                                Current Height (cm)
-                            </label>
+    <a href="/admin/certificates">
 
-                            <input type="number"
-                                   step="0.01"
-                                   class="form-control"
-                                   th:field="*{height}"
-                                   placeholder="Enter height"
-                                   required>
+        <i class="bi bi-award-fill"></i>
 
-                        </div>
+        <span>
+            Certificates
+        </span>
 
-                        <div class="col-md-6">
+    </a>
 
-                            <label class="form-label">
-                                Adoption Amount (₹)
-                            </label>
 
-                            <input type="number"
-                                   step="0.01"
-                                   class="form-control"
-                                   th:field="*{adoptionAmount}"
-                                   placeholder="Enter amount"
-                                   required>
+    <div class="menu-label">
+        Account
+    </div>
 
-                        </div>
 
-                        <div class="col-12">
+    <a href="/logout"
+       class="logout">
 
-                            <label class="form-label fw-bold">
-                                Plant Image
-                            </label>
+        <i class="bi bi-box-arrow-left"></i>
 
-                            <div class="image-preview-box mb-3"
-                                 th:if="${plant.image != null}">
+        <span>
+            Logout
+        </span>
 
-                                <p class="text-muted mb-2">
-                                    Current Image
-                                </p>
+    </a>
 
-                                <img th:src="@{'/uploads/' + ${plant.image}}"
-                                     alt="Plant Image"
-                                     class="current-image">
 
-                            </div>
+</div>
 
-                            <input type="file"
-                                   name="plantImage"
-                                   class="form-control"
-                                   accept="image/*">
 
-                            <small class="text-muted">
-                                Upload JPG, JPEG, PNG or WEBP image.
-                                Leave empty while editing to keep the current image.
-                            </small>
+<main class="main">
 
-                        </div>
 
-                        <div class="col-md-6">
+    <div class="topbar">
 
-                            <label class="form-label">
-                                Status
-                            </label>
 
-                            <select class="form-select"
-                                    th:field="*{status}">
+        <div>
 
-                                <option value="AVAILABLE">
-                                    AVAILABLE
-                                </option>
+            <div class="top-title"
+                 th:text="${plant.id == null ? 'Add New Plant' : 'Edit Plant'}">
 
-                                <option value="ADOPTED">
-                                    ADOPTED
-                                </option>
+                Add New Plant
 
-                            </select>
+            </div>
 
-                        </div>
+            <div class="top-subtitle">
 
-                        <div class="col-12">
-
-                            <label class="form-label">
-                                Benefits
-                            </label>
-
-                            <textarea class="form-control"
-                                      rows="3"
-                                      th:field="*{benefits}"
-                                      placeholder="Enter plant benefits"
-                                      required></textarea>
-
-                        </div>
-
-                        <div class="col-12">
-
-                            <label class="form-label">
-                                Description
-                            </label>
-
-                            <textarea class="form-control"
-                                      rows="4"
-                                      th:field="*{description}"
-                                      placeholder="Enter plant description"
-                                      required></textarea>
-
-                        </div>
-
-                    </div>
-
-                    <div class="mt-4">
-
-                        <button type="submit"
-                                class="btn btn-green">
-
-                            🌱 Save Plant
-
-                        </button>
-
-                        <a href="/admin/plants"
-                           class="btn btn-outline-secondary ms-2">
-
-                            Cancel
-
-                        </a>
-
-                    </div>
-
-                </form>
+                Add plant information and manage its availability.
 
             </div>
 
         </div>
 
+
+        <a href="/admin/plants"
+           class="back-btn">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to Plants
+
+        </a>
+
+
     </div>
 
-</div>
+
+    <div class="form-card">
+
+
+        <div class="form-header">
+
+
+            <div class="form-title"
+                 th:text="${plant.id == null ? 'Plant Information' : 'Update Plant Information'}">
+
+                Plant Information
+
+            </div>
+
+
+            <div class="form-description">
+
+                Enter the details below to maintain accurate plant records.
+
+            </div>
+
+
+        </div>
+
+
+        <div class="form-body">
+
+
+            <form action="/admin/plants/save"
+                  method="post"
+                  enctype="multipart/form-data"
+                  th:object="${plant}">
+
+
+                <input type="hidden"
+                       th:field="*{id}">
+
+
+                <div class="row g-4">
+
+
+                    <div class="col-lg-8">
+
+
+                        <div class="section-label">
+
+                            <i class="bi bi-info-circle-fill"></i>
+
+                            Basic Information
+
+                        </div>
+
+
+                        <div class="row g-3">
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+                                    Plant Name
+                                </label>
+
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{name}"
+                                       placeholder="Enter plant name"
+                                       required>
+
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+                                    Scientific Name
+                                </label>
+
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{scientificName}"
+                                       placeholder="e.g. Azadirachta indica"
+                                       required>
+
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+                                    Location
+                                </label>
+
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-geo-alt-fill"></i>
+
+                                    </span>
+
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{location}"
+                                           placeholder="Enter location"
+                                           required>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+                                    Age
+                                </label>
+
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{age}"
+                                       placeholder="Example: 2 Years"
+                                       required>
+
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+                                    Current Height
+                                </label>
+
+
+                                <div class="input-group">
+
+                                    <input type="number"
+                                           step="0.01"
+                                           class="form-control"
+                                           th:field="*{height}"
+                                           placeholder="Enter height"
+                                           required>
+
+
+                                    <span class="input-group-text">
+                                        cm
+                                    </span>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+                                    Adoption Amount
+                                </label>
+
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ₹
+                                    </span>
+
+
+                                    <input type="number"
+                                           step="0.01"
+                                           class="form-control"
+                                           th:field="*{adoptionAmount}"
+                                           placeholder="Enter amount"
+                                           required>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+
+                                <label class="form-label">
+                                    Status
+                                </label>
+
+
+                                <div class="status-box">
+
+
+                                    <div class="status-option">
+
+
+                                        <i class="bi bi-check-circle-fill"></i>
+
+
+                                        <select class="form-select border-0 p-0"
+                                                th:field="*{status}">
+
+                                            <option value="AVAILABLE">
+                                                AVAILABLE
+                                            </option>
+
+                                            <option value="ADOPTED">
+                                                ADOPTED
+                                            </option>
+
+                                        </select>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="section-label mt-4">
+
+
+                            <i class="bi bi-card-text"></i>
+
+                            Plant Details
+
+
+                        </div>
+
+
+                        <div class="row g-3">
+
+
+                            <div class="col-12">
+
+
+                                <label class="form-label">
+                                    Benefits
+                                </label>
+
+
+                                <textarea class="form-control"
+                                          rows="3"
+                                          th:field="*{benefits}"
+                                          placeholder="Enter the benefits of this plant"
+                                          required></textarea>
+
+
+                            </div>
+
+
+                            <div class="col-12">
+
+
+                                <label class="form-label">
+                                    Description
+                                </label>
+
+
+                                <textarea class="form-control"
+                                          rows="4"
+                                          th:field="*{description}"
+                                          placeholder="Enter a detailed description of the plant"
+                                          required></textarea>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="col-lg-4">
+
+
+                        <div class="image-section">
+
+
+                            <div class="image-title">
+
+                                <i class="bi bi-image me-1"></i>
+
+                                Plant Image
+
+                            </div>
+
+
+                            <div class="image-subtitle">
+
+                                Upload a clear image of the plant.
+
+                            </div>
+
+
+                            <div class="current-image-box">
+
+
+                                <div th:if="${plant.image != null and !plant.image.isEmpty()}">
+
+                                    <img th:src="@{'/uploads/' + ${plant.image}}"
+                                         alt="Plant Image"
+                                         class="current-image"
+                                         id="imagePreview">
+
+                                </div>
+
+
+                                <div th:if="${plant.image == null or plant.image.isEmpty()}"
+                                     class="no-image"
+                                     id="noImage">
+
+                                    <i class="bi bi-image"></i>
+
+                                    <span>
+                                        No image uploaded
+                                    </span>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="file-input">
+
+
+                                <input type="file"
+                                       name="plantImage"
+                                       class="form-control"
+                                       accept="image/png,image/jpeg,image/webp"
+                                       id="plantImage">
+
+
+                            </div>
+
+
+                            <div class="help-text">
+
+                                JPG, JPEG, PNG or WEBP.
+                                Leave empty while editing to keep the current image.
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-actions">
+
+
+                    <button type="submit"
+                            class="save-btn">
+
+                        <i class="bi bi-check-lg"></i>
+
+                        <span th:text="${plant.id == null ? 'Save Plant' : 'Update Plant'}">
+
+                            Save Plant
+
+                        </span>
+
+                    </button>
+
+
+                    <a href="/admin/plants"
+                       class="cancel-btn">
+
+                        <i class="bi bi-x-lg"></i>
+
+                        Cancel
+
+                    </a>
+
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+<script>
+
+    const plantImage =
+        document.getElementById("plantImage");
+
+    if (plantImage) {
+
+        plantImage.addEventListener(
+            "change",
+            function(event) {
+
+                const file =
+                    event.target.files[0];
+
+                if (!file) {
+                    return;
+                }
+
+                const reader =
+                    new FileReader();
+
+                reader.onload =
+                    function(e) {
+
+                        let preview =
+                            document.getElementById("imagePreview");
+
+                        let noImage =
+                            document.getElementById("noImage");
+
+
+                        if (!preview) {
+
+                            preview =
+                                document.createElement("img");
+
+                            preview.id =
+                                "imagePreview";
+
+                            preview.className =
+                                "current-image";
+
+                            preview.alt =
+                                "Plant Image";
+
+
+                            const container =
+                                document.querySelector(
+                                    ".current-image-box"
+                                );
+
+
+                            if (noImage) {
+                                noImage.remove();
+                            }
+
+
+                            container.appendChild(preview);
+
+                        }
+
+
+                        preview.src =
+                            e.target.result;
+
+                    };
+
+
+                reader.readAsDataURL(file);
+
+            }
+        );
+
+    }
+
+</script>
+
 
 </body>
 
