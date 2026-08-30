@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Details - Green Planet</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f5faf5;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #14532d;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+        }
+
+        .details-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .plant-image {
+            height: 420px;
+            width: 100%;
+            border-radius: 18px;
+            background: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .plant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fallback-image {
+            font-size: 160px;
+        }
+
+        .scientific-name {
+            color: #6b7280;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        .price {
+            font-size: 32px;
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .info-box {
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .btn-green {
+            background: #15803d;
+            color: white;
+            border-radius: 30px;
+            padding: 13px 30px;
+            border: none;
+        }
+
+        .btn-green:hover {
+            background: #166534;
+            color: white;
+        }
+
+        footer {
+            background: #14532d;
+            color: white;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-4"
+           href="/">
+            🌿 Green Planet
+        </a>
+
+        <div>
+
+            <a class="nav-link d-inline-block me-3"
+               href="/">
+                Home
+            </a>
+
+            <a class="nav-link d-inline-block me-3"
+               href="/plants">
+                Plants
+            </a>
+
+            <a class="nav-link d-inline-block me-3"
+               href="/user/dashboard"
+               th:if="${session.user != null}">
+                Dashboard
+            </a>
+
+            <a class="nav-link d-inline-block me-3"
+               href="/login"
+               th:if="${session.user == null}">
+                Login
+            </a>
+
+            <a class="btn btn-light rounded-pill px-4"
+               href="/logout"
+               th:if="${session.user != null}">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="details-card">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-md-5">
+
+                    <div class="plant-image">
+
+                        <img th:if="${plant.image != null and !plant.image.isEmpty()}"
+                             th:src="@{'/uploads/' + ${plant.image}}"
+                             th:alt="${plant.name}">
+
+                        <div class="fallback-image"
+                             th:if="${plant.image == null or plant.image.isEmpty()}">
+                            🌳
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-7">
+
+                    <h1 class="fw-bold text-success"
+                        th:text="${plant.name}">
+                        Neem
+                    </h1>
+
+                    <p class="scientific-name"
+                       th:text="${plant.scientificName}">
+                        Azadirachta indica
+                    </p>
+
+                    <hr>
+
+                    <div class="row g-3 mt-3">
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <strong>📍 Location</strong>
+
+                                <p class="mb-0"
+                                   th:text="${plant.location}">
+                                    Chennai
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <strong>🌱 Age</strong>
+
+                                <p class="mb-0"
+                                   th:text="${plant.age}">
+                                    2 Years
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <strong>📏 Height</strong>
+
+                                <p class="mb-0">
+
+                                    <span th:text="${plant.height}">
+                                        120
+                                    </span>
+
+                                    cm
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <strong>🌿 Status</strong>
+
+                                <p class="mb-0"
+                                   th:text="${plant.status}">
+                                    AVAILABLE
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <h5 class="mt-4 fw-bold">
+                        Benefits
+                    </h5>
+
+                    <p class="text-muted"
+                       th:text="${plant.benefits}">
+                        Air purification and medicinal benefits.
+                    </p>
+
+                    <h5 class="mt-4 fw-bold">
+                        About This Plant
+                    </h5>
+
+                    <p class="text-muted"
+                       th:text="${plant.description}">
+                        This plant provides environmental and ecological benefits.
+                    </p>
+
+                    <div class="mt-4">
+
+                        <span class="price">
+
+                            ₹<span th:text="${plant.adoptionAmount}">
+                                500
+                            </span>
+
+                        </span>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <a th:href="@{/plants/{id}/adopt(id=${plant.id})}"
+                           class="btn btn-green"
+                           th:if="${session.user != null and plant.status == 'AVAILABLE'}">
+
+                            🌱 Adopt This Plant
+
+                        </a>
+
+                        <a href="/login"
+                           class="btn btn-green"
+                           th:if="${session.user == null}">
+
+                            🔐 Login to Adopt
+
+                        </a>
+
+                        <button class="btn btn-secondary"
+                                th:if="${session.user != null and plant.status == 'ADOPTED'}"
+                                disabled>
+
+                            ✓ Already Adopted
+
+                        </button>
+
+                        <a href="/plants"
+                           class="btn btn-outline-success rounded-pill px-4 py-2 ms-2">
+
+                            Back to Plants
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="text-center">
+
+    <p class="mb-0">
+        © 2026 Green Planet | Smart Plant Adoption & Growth Management
+    </p>
+
+</footer>
+
+</body>
+
+</html>

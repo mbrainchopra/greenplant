@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Form - Green Planet</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f4f7f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #14532d;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-green {
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 25px;
+        }
+
+        .btn-green:hover {
+            background: #166534;
+            color: white;
+        }
+
+        .current-image {
+            width: 180px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .image-preview-box {
+            background: #f0fdf4;
+            border: 2px dashed #86efac;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-4"
+           href="/admin/dashboard">
+            🌿 Green Planet Admin
+        </a>
+
+        <div>
+
+            <a class="nav-link d-inline-block me-4"
+               href="/admin/dashboard">
+                Dashboard
+            </a>
+
+            <a class="nav-link d-inline-block me-4"
+               href="/admin/plants">
+                Plants
+            </a>
+
+            <a class="btn btn-light rounded-pill px-4"
+               href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="form-card">
+
+                <h2 class="text-success fw-bold mb-4"
+                    th:text="${plant.id == null ? 'Add New Plant' : 'Edit Plant'}">
+
+                    Add New Plant
+
+                </h2>
+
+                <form action="/admin/plants/save"
+                      method="post"
+                      enctype="multipart/form-data"
+                      th:object="${plant}">
+
+                    <input type="hidden"
+                           th:field="*{id}">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Plant Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{name}"
+                                   placeholder="Enter plant name"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Scientific Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{scientificName}"
+                                   placeholder="Enter scientific name"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Location
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{location}"
+                                   placeholder="Enter location"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Age
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{age}"
+                                   placeholder="Example: 2 Years"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Current Height (cm)
+                            </label>
+
+                            <input type="number"
+                                   step="0.01"
+                                   class="form-control"
+                                   th:field="*{height}"
+                                   placeholder="Enter height"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Adoption Amount (₹)
+                            </label>
+
+                            <input type="number"
+                                   step="0.01"
+                                   class="form-control"
+                                   th:field="*{adoptionAmount}"
+                                   placeholder="Enter amount"
+                                   required>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label class="form-label fw-bold">
+                                Plant Image
+                            </label>
+
+                            <div class="image-preview-box mb-3"
+                                 th:if="${plant.image != null}">
+
+                                <p class="text-muted mb-2">
+                                    Current Image
+                                </p>
+
+                                <img th:src="@{'/uploads/' + ${plant.image}}"
+                                     alt="Plant Image"
+                                     class="current-image">
+
+                            </div>
+
+                            <input type="file"
+                                   name="plantImage"
+                                   class="form-control"
+                                   accept="image/*">
+
+                            <small class="text-muted">
+                                Upload JPG, JPEG, PNG or WEBP image.
+                                Leave empty while editing to keep the current image.
+                            </small>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Status
+                            </label>
+
+                            <select class="form-select"
+                                    th:field="*{status}">
+
+                                <option value="AVAILABLE">
+                                    AVAILABLE
+                                </option>
+
+                                <option value="ADOPTED">
+                                    ADOPTED
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label class="form-label">
+                                Benefits
+                            </label>
+
+                            <textarea class="form-control"
+                                      rows="3"
+                                      th:field="*{benefits}"
+                                      placeholder="Enter plant benefits"
+                                      required></textarea>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label class="form-label">
+                                Description
+                            </label>
+
+                            <textarea class="form-control"
+                                      rows="4"
+                                      th:field="*{description}"
+                                      placeholder="Enter plant description"
+                                      required></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <button type="submit"
+                                class="btn btn-green">
+
+                            🌱 Save Plant
+
+                        </button>
+
+                        <a href="/admin/plants"
+                           class="btn btn-outline-secondary ms-2">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

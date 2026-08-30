@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800"
+     height="500"
+     viewBox="0 0 800 500">
+
+    <defs>
+        <linearGradient id="bg"
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="1">
+
+            <stop offset="0%"
+                  stop-color="#dcfce7"/>
+
+            <stop offset="100%"
+                  stop-color="#bbf7d0"/>
+
+        </linearGradient>
+    </defs>
+
+    <rect width="800"
+          height="500"
+          fill="url(#bg)"/>
+
+    <circle cx="400"
+            cy="205"
+            r="125"
+            fill="#86efac"
+            opacity="0.35"/>
+
+    <rect x="370"
+          y="260"
+          width="60"
+          height="150"
+          rx="12"
+          fill="#92400e"/>
+
+    <ellipse cx="330"
+             cy="230"
+             rx="85"
+             ry="45"
+             fill="#15803d"/>
+
+    <ellipse cx="470"
+             cy="230"
+             rx="85"
+             ry="45"
+             fill="#16a34a"/>
+
+    <ellipse cx="400"
+             cy="175"
+             rx="90"
+             ry="50"
+             fill="#22c55e"/>
+
+    <ellipse cx="350"
+             cy="145"
+             rx="65"
+             ry="40"
+             fill="#4ade80"/>
+
+    <ellipse cx="450"
+             cy="145"
+             rx="65"
+             ry="40"
+             fill="#4ade80"/>
+
+    <text x="400"
+          y="465"
+          text-anchor="middle"
+          font-family="Arial"
+          font-size="32"
+          font-weight="bold"
+          fill="#14532d">
+        Silver Oak
+    </text>
+
+</svg>

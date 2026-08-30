@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Green Planet</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5faf5;
+        }
+
+        .navbar {
+            background: #14532d;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+        }
+
+        .hero {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #4b5563;
+        }
+
+        .btn-green {
+            background: #15803d;
+            color: white;
+            border-radius: 30px;
+            padding: 12px 28px;
+            border: none;
+        }
+
+        .btn-green:hover {
+            background: #166534;
+            color: white;
+        }
+
+        .plant-icon {
+            font-size: 180px;
+            text-align: center;
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 18px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+        }
+
+        footer {
+            background: #14532d;
+            color: white;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-4" href="/">
+            🌿 Green Planet
+        </a>
+
+        <div>
+            <a class="nav-link d-inline-block me-3" href="/">Home</a>
+            <a class="nav-link d-inline-block me-3" href="/plants">Plants</a>
+            <a class="nav-link d-inline-block me-3" href="/login">Login</a>
+            <a class="btn btn-light rounded-pill px-4" href="/register">
+                Register
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+
+                <h1>
+                    Adopt a Plant.<br>
+                    Nurture Life. 🌱
+                </h1>
+
+                <p class="mt-4">
+                    Discover beautiful plants, adopt them, and monitor
+                    their growth throughout their journey.
+                    Together, let's build a greener planet.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="/plants" class="btn btn-green me-2">
+                        Explore Plants 🌿
+                    </a>
+
+                    <a href="/register"
+                       class="btn btn-outline-success rounded-pill px-4 py-2">
+                        Join Green Planet
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-5">
+                <div class="plant-icon">
+                    🌳
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold text-success">
+                Why Green Planet?
+            </h2>
+
+            <p class="text-muted">
+                A simple way to adopt, care for and track plants.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+
+                    <div class="feature-icon">🌱</div>
+
+                    <h4 class="mt-3">
+                        Adopt Plants
+                    </h4>
+
+                    <p class="text-muted">
+                        Explore different plant species and
+                        adopt a plant that you love.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+
+                    <div class="feature-icon">📈</div>
+
+                    <h4 class="mt-3">
+                        Track Growth
+                    </h4>
+
+                    <p class="text-muted">
+                        Monitor your adopted plant's height,
+                        growth history and photographs.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+
+                    <div class="feature-icon">🌍</div>
+
+                    <h4 class="mt-3">
+                        Go Green
+                    </h4>
+
+                    <p class="text-muted">
+                        Encourage environmental awareness
+                        and contribute to a greener future.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5 bg-white">
+
+    <div class="container text-center">
+
+        <h2 class="fw-bold text-success">
+            Our Mission
+        </h2>
+
+        <p class="lead mt-3 mx-auto" style="max-width: 800px;">
+            Green Planet connects people with plants through
+            digital adoption and growth monitoring. Our goal is
+            to make plant adoption meaningful, transparent,
+            and easy to manage.
+        </p>
+
+    </div>
+
+</section>
+
+<footer class="text-center">
+
+    <p class="mb-0">
+        © 2026 Green Planet | Smart Plant Adoption & Growth Management
+    </p>
+
+</footer>
+
+</body>
+</html>
